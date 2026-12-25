@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "fflate": "0.8.2",
+    "pdfjs-dist": "5.4.624"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  }
+}
