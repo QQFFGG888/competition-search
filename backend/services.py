@@ -8,7 +8,7 @@ import threading
 import httpx
 from dotenv import load_dotenv
 
-from . import store
+from . import store, search_agent
 from .parse import clean, valid
 
 load_dotenv(store.BASE / ".env")
@@ -184,12 +184,40 @@ def rules(**kwargs):
     return local_process(["node","backend/rules.mjs"],json.dumps(kwargs).encode(),timeout=8)
 
 
+def ask_search_agent(system, data):
+    raw=post(GLM_URL,"GLM_API_KEY",{
+        "model":MODEL, "stream":False, "max_tokens":4096,
+        "messages":[{"role":"system","content":system},{"role":"user","content":data}]},35)
+    answer=raw["choices"][0]["message"]["content"]
+    return json.loads(re.sub(r"^\s*```(?:json)?|```\s*$","",answer).strip())
+
+
+def resolve(name, pages, day, mode):
+    from urllib.parse import urlsplit
+    row=rules(name=name,pages=pages,day=day)
+    year=int(day[:4])
+    if (mode!="standard" or not os.getenv("GLM_API_KEY") or
+            (row.get("start","").startswith(day[:4]) and row.get("end"))):
+        return row
+    try:
+        host=urlsplit(row.get("site","")).hostname or ""
+        docs=search_agent.candidates(name,pages,year,mode,host)
+        source=search_agent.select(name,docs,year,mode,ask_search_agent)
+        if source:
+            checked=rules(name=name,pages=[source,*pages],day=day)
+            if checked.get("start") and checked.get("end") and checked["start"][:4]>=(row.get("start") or row.get("end") or "")[:4]:
+                return checked
+    except (ServiceError,ValueError,TypeError,IndexError,KeyError,AttributeError):
+        pass
+    return row
+
+
 def search(name, mode):
     if not search_lock.acquire(timeout=3):
         raise ServiceError("其他查询正在执行，请稍后继续", 429)
     try:
         day = store.today()
-        key = json.dumps(["national-v3",day,name,mode])
+        key = json.dumps(["national-v4",day,name,mode])
         cached = store.cache_get(key)
         if cached is not None:
             return {"row":cached,"cached":True,"remaining":store.remaining()}
@@ -210,10 +238,11 @@ def search(name, mode):
                 try:
                     entry = json.loads(item) if isinstance(item,str) else item
                     if isinstance(entry,dict):
+                        entry.pop("selectedEvidence",None)
                         pages.append(entry)
                 except ValueError:
                     continue
-        row = rules(name=name,pages=pages,day=day)
+        row = resolve(name,pages,day,mode)
         store.cache_set(key,row)
         return {"row":row,"cached":False,"remaining":store.remaining()}
     finally:

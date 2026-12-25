@@ -13,6 +13,18 @@ base=/opt/competition-search
 config=/etc/competition-search/.env
 site=/etc/nginx/conf.d/competition-search.conf
 [[ ! -e $site ]] || grep -q '^# managed-by-competition-search' "$site" || { echo "同名站点配置已存在，停止覆盖"; exit 1; }
+if [[ -f $site ]] && ! grep -Fq "server_name $domain;" "$site"; then
+  echo "检测到其他域名已使用此配置，停止覆盖"; exit 1
+fi
+if command -v nginx >/dev/null; then
+  nginx -t
+  if [[ ! -f $site ]] && nginx -T 2>/dev/null | grep -F "$domain" | grep -E '^[[:space:]]*server_name[[:space:]]' >/dev/null; then
+    echo "此域名已有 Nginx 配置，先检查再部署"; exit 1
+  fi
+fi
+if ! getent ahostsv4 "$domain" >/dev/null; then
+  echo "暂未查到站点 A 记录，请先完成域名解析"; exit 1
+fi
 if [[ ! -f $config ]]; then
   install -d -m 700 /etc/competition-search
   if [[ -f .env ]]; then
@@ -47,9 +59,6 @@ curl --silent --show-error --retry 8 --retry-delay 1 --retry-connrefused -f -H "
 echo
 systemctl enable --now nginx
 if [[ ! -f /etc/letsencrypt/live/$domain/fullchain.pem ]]; then
-  if [[ -e $site ]] && ! grep -q "server_name $domain;" "$site"; then
-    echo "已有站点但缺少对应证书，请核实域名或续签配置"; exit 1
-  fi
   cat > "$site" <<EOF
 # managed-by-competition-search
 server {

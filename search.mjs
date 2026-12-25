@@ -7,9 +7,11 @@ export function queries(name,mode,today){
  const range=n=>n+'-01-01,'+(n===y?today:n+'-12-31')
  const wechat=make('报名通知 参赛要求 组委会',(y-2)+'-01-01,'+today,'mp.weixin.qq.com')
  if(mode==='wechat')return [wechat]
- const first=make(y+' 官网 参赛队报名时间 截止日期 延期通知',range(y))
+ const hint=/数学建模/.test(q)?'报名和参赛须知 参赛队报名注册及资格审查 时间表':/电子商务/.test(q)?'竞赛规则 参赛队报名时间 全国统一报名':'参赛队报名时间 报名通道 开通 截止日期 延期通知'
+ const first=make(y+' 组委会 '+hint,range(y))
+ const official=entry(name)?.[2]?.split('/')[0].replace(/^www\./,'')
  if(mode==='quick')return [first]
- return [first,make(y+' 竞赛通知 章程 附件 主办单位 参赛要求',range(y),'edu.cn'),wechat,
+ return [first,make(y+' 报名通知 章程 附件 报名时间表 更正',range(y),official||'edu.cn'),wechat,
   ...[y-1,y-2].map(n=>make(n+' 参赛队报名时间 报名通知 官网',range(n)))]
 }
 const pad=n=>String(n).padStart(2,'0')
@@ -73,11 +75,11 @@ export function summarize(name,pages,year){
   const national=/全国组委会|全国统一报名|参赛队报名注册|全国报名系统|全国竞赛组委会/.test(body)
   const evidence=official||(!campus&&((university&&national)||/\.org\.cn$/.test(url.hostname)))
   const text=body.normalize('NFKC').replace(/\s+/g,' ')
-  const period=evidence?windowOf(text,Number(pub?.[1]||title.match(/20\d\d/)?.[0])):{}
+  const period=(evidence||page.selectedEvidence===true)?windowOf(text,Number(pub?.[1]||title.match(/20\d\d/)?.[0])):{}
   const y=Number((period.start||period.end||'').slice(0,4)||pub?.[1]||title.match(/20\d\d/)?.[0])
   if(!(y>=year-2&&y<=year))continue
   seen.add(url.href)
-  docs.push({url:url.href,title,text,y,pub,period,wx,evidence,official,links:Array.isArray(page.deeplinks)?page.deeplinks:[],score:(period.quality||0)*10+(official?5:evidence?3:0)})
+  docs.push({url:url.href,title,text,y,pub,period,wx,evidence,official,links:Array.isArray(page.deeplinks)?page.deeplinks:[],score:(period.quality||0)*10+(official?15:evidence?3:0)})
  }
  docs.sort((a,b)=>b.y-a.y||b.score-a.score)
  const chosen=docs.find(d=>d.period.start||d.period.end)||docs.find(d=>d.evidence)||docs[0]

@@ -99,6 +99,35 @@ class AppTests(unittest.TestCase):
             self.assertEqual(model.call_args.args[2]["messages"][1]["content"][1]["type"],"image_url")
             search.assert_called_once_with("全国大学生数学建模竞赛","standard")
 
+    def test_agent(self):
+        name="全国大学生数学建模竞赛"
+        quote="全国统一报名，参赛队报名时间：2026年5月1日至9月7日"
+        page={"title":name+"校内通知","date":"2026-04-01","url":"https://school.edu.cn/a",
+              "content":"本校报名时间：2026年4月1日至4月20日。"+quote+"。"}
+        with patch.object(services,"ask_search_agent",return_value={"source":0,"quote":quote}) as ask:
+            out=services.resolve(name,[page],"2026-12-01","standard")
+            self.assertEqual((out["start"],out["end"]),("2026-05-01","2026-09-07"))
+            self.assertIn(page["url"],out["sources"])
+            self.assertIn("校内",ask.call_args.args[0])
+            self.assertIn("参赛队",ask.call_args.args[0])
+            self.assertEqual(services.resolve(name,[page],"2026-12-01","quick")["start"],"")
+            ask.assert_called_once()
+        for bad in ("本校报名时间：2026年4月1日至4月20日",quote.replace("5月","6月")):
+            with patch.object(services,"ask_search_agent",return_value={"source":0,"quote":bad}):
+                self.assertFalse(services.resolve(name,[page],"2026-12-01","standard").get("start"))
+        with patch.object(services,"ask_search_agent",side_effect=services.ServiceError("429")):
+            self.assertFalse(services.resolve(name,[page],"2026-12-01","standard").get("start"))
+
+    def test_query_plan(self):
+        q=services.rules(name="全国大学生数学建模竞赛",mode="standard",day="2026-12-01")
+        self.assertEqual(len(q),5)
+        self.assertIn("资格审查",q[0]["Query"])
+        self.assertEqual(q[1]["Site"],"mcm.edu.cn")
+        self.assertEqual(q[2]["Site"],"mp.weixin.qq.com")
+        q=services.rules(name="全国大学生电子商务创新、创意及创业挑战赛",mode="quick",day="2026-12-01")
+        self.assertEqual(len(q),1)
+        self.assertIn("参赛队报名时间",q[0]["Query"])
+
     def test_search(self):
         year=int(store.today()[:4])
         name="全国大学生数学建模竞赛"
@@ -112,7 +141,8 @@ class AppTests(unittest.TestCase):
             self.assertEqual(len(data["row"]["months"]),2)
             self.assertTrue(data["row"]["past"])
             self.assertTrue(self.client.post("/api/search",json={"name":name}).json()["cached"])
-            self.assertEqual(api.call_count,5)
+            self.assertEqual(sum(c.args[0]==services.SEARCH_URL for c in api.call_args_list),5)
+            self.assertLessEqual(sum(c.args[0]==services.GLM_URL for c in api.call_args_list),1)
             self.assertEqual(store.remaining(),195)
             self.assertTrue(any(c.args[2].get("Site")=="mp.weixin.qq.com" for c in api.call_args_list))
 
