@@ -44,6 +44,12 @@ td.sources,td.wechat{min-width:130px}
 td.sources a{display:block;overflow-wrap:anywhere;font-size:13px}
 a{color:#204fa3;text-decoration:none}
 a:hover{text-decoration:underline}
+.competition-name{display:inline-block;max-width:100%;overflow-wrap:anywhere;transition:transform .16s ease}
+.competition-name:is(:hover,:focus-visible){transform:translateY(-2px)}
+a.competition-name:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
+@media(prefers-reduced-motion:reduce){.competition-name:is(:hover,:focus-visible){transition:none;transform:none}}
+#provider{font-size:13px;color:#53617a;margin:6px 0;line-height:1.65}
+#provider strong{color:#234266;font-variant-numeric:tabular-nums}
 small{display:block;font-size:12px;font-weight:400}
 .live{background:#fff3df;box-shadow:inset 3px 0 #e77613}
 .live .name a,.live a.event,.live .start{color:#9f4000}
@@ -75,22 +81,29 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;fl
 .primary{color:white;background:#2259c7;font-weight:600;padding:10px 16px}
 .primary:hover{background:#1243a4}
 button:disabled{opacity:.6;cursor:default}
-dialog{width:min(680px,95vw);padding:24px;color:inherit;border:none;box-shadow:0 10px 48px #14213533;border-radius:12px}
-dialog::backdrop{background:#14213559}
-dialog p{margin:8px 0}
-dialog input[type=search]{width:100%;margin:10px 0}
-dialog footer,#actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:14px}
-select,textarea{color:inherit;font:inherit;padding:8px;border:1px solid #dce2eb;border-radius:5px;max-width:100%}
-textarea{width:100%;resize:vertical}
-#choices{overflow:auto;max-height:32vh;min-height:45px;border-block:1px solid #dee5ee}
-#choices label{display:flex;white-space:normal;align-items:flex-start;padding:7px}
-#choices label:hover{background:#f4f7fc}
-#choices input{flex-shrink:0;margin-top:3px}
-#status{font-size:13px;color:#4e617d}
+dialog{width:min(500px,94vw);padding:24px;color:inherit;border:0;box-shadow:0 14px 60px #14213529;border-radius:14px;max-height:94dvh;overflow:auto}
+dialog::backdrop{background:#18263d59}
+#review h2{font-size:19px;margin-bottom:18px}
+#dismiss{padding:5px 8px;color:#596578}
+#upload{border:1px dashed #98afe0;background:#f6f9ff;display:flex;width:100%;padding:20px 12px;flex-direction:column;gap:4px;color:#204fa3;white-space:normal}
+#upload:hover{background:#eff4ff}
+#upload svg{height:24px;width:24px;margin-bottom:4px}
+#filename{overflow-wrap:anywhere;max-width:100%}
+#manual{width:100%;padding:10px 12px;font:inherit;font-size:13px;border:1px solid #dce2ec;border-radius:7px;resize:vertical;display:block;margin-top:12px;color:inherit}
+fieldset{border:0;margin:20px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}
+legend{font-weight:600;margin-bottom:8px;padding:0}
+fieldset label{white-space:normal;display:block;padding:11px 12px;border:1px solid #dce2ec;border-radius:8px}
+fieldset label:has(:checked){border-color:#3266d1;background:#f4f8ff}
+fieldset input{accent-color:#2259c7;margin:0 6px 0 0;vertical-align:middle}
+fieldset small{margin-top:4px;line-height:1.55}
+#review footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;border-top:1px solid #e6ebf2;padding-top:16px}
+#remaining{font-size:13px;color:#53617a}
+#hint{font-size:12px;color:#637087;margin:10px 0 0}
+#problem{color:#a53214;margin-top:10px}
 #progress{margin:10px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-#caption{margin-bottom:6px}
-#review h2{font-size:18px}
-#remaining{color:#365aa0}
+#caption{margin-bottom:6px;overflow-wrap:anywhere}
+#status{font-size:13px;color:#4e617d;overflow-wrap:anywhere}
+@media(max-width:520px){dialog{padding:16px}fieldset label{padding:9px}#review footer{flex-wrap:wrap}}
 </style>
 <aside>
 <strong>学科竞赛</strong>
@@ -100,22 +113,23 @@ textarea{width:100%;resize:vertical}
 <main>
 <header><h1 id="title">竞赛报名表</h1>
 <button id="import" class="primary"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>导入竞赛目录</button></header>
-<input type="file" id="file" accept=".pdf,.xlsx" hidden>
-<dialog id="review">
-<h2>核对竞赛名单<button id="dismiss" aria-label="关闭">✕</button></h2>
-<p>PDF 和 XLSX 在浏览器中解析。仅在联网检索启用并点击检索后，才发送勾选的竞赛名称。</p>
-<button id="choose" class="primary">选择 PDF / XLSX</button>
-<p id="fileinfo" role="status">支持文字版 PDF 和 XLSX，最大 20 MB。扫描件请粘贴名称。</p>
-<textarea id="manual" rows="2" placeholder="也可粘贴或补充竞赛名称，每行一项" aria-label="补充竞赛名称"></textarea>
-<button id="append">添加至名单</button>
-<input id="filter" type="search" placeholder="在名单中筛选竞赛" aria-label="筛选导入名单">
-<label><input id="all" type="checkbox">全选筛选结果</label>
-<div id="choices"></div>
-<div id="actions"><select id="mode" aria-label="检索方式"><option value="standard">标准 · 近三年、公告附件与公众号</option><option value="quick">快速 · 今年的报名通知</option><option value="wechat">公众号 · 近三年推文线索</option></select><span id="remaining"></span></div>
-<footer><small id="cost"></small><button id="showNames" class="primary">查看全部名单</button><button id="go" class="primary">开始检索</button></footer>
+<dialog id="review" aria-labelledby="dialogTitle">
+<h2 id="dialogTitle">导入竞赛目录<button id="dismiss" aria-label="关闭">✕</button></h2>
+<input type="file" id="file" accept=".pdf,.xlsx,.docx" hidden>
+<button id="upload"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg><strong id="filename">选择文件</strong><small id="formats">PDF、XLSX 或 DOCX，最大 20 MB</small></button>
+<textarea id="manual" rows="2" placeholder="也可粘贴或补充竞赛名称，每行一项" aria-label="竞赛名称，每行一项"></textarea>
+<fieldset id="depth">
+<legend>解析深度</legend>
+<label><input type="radio" name="mode" value="standard" checked>标准<small>近三年公告及公众号<br>每项最多 5 次</small></label>
+<label><input type="radio" name="mode" value="quick">快速<small>只查今年报名通知<br>每项最多 1 次</small></label>
+</fieldset>
+<p id="hint">文件解析失败时，将交由大模型处理</p>
+<div id="problem" role="alert"></div>
+<footer><span id="remaining"></span><button id="go" class="primary" disabled>开始检索</button></footer>
 </dialog>
 <p id="caption"></p>
-<div id="progress"><span id="status" role="status">上传 PDF 或 XLSX，核对名单后检索报名信息。原文件仅在本机解析。</span><button hidden id="stop">停止后续检索</button></div>
+<p id="provider">联网检索由元宝搜索提供 · 快速模式报名日期实测准确率 <strong>33.3%</strong>（1/3 项，起止日期均正确才计入，缺失计错）</p>
+<div id="progress"><span id="status" role="status">导入目录后，解析进度和结果会显示在这里。</span><button hidden id="stop">停止后续检索</button></div>
 <div class="tools">
 <input type="search" id="query" aria-label="搜索竞赛" placeholder="搜索竞赛名称、简称或关键词">
 <span id="count" aria-live="polite"></span>
@@ -258,9 +272,9 @@ function link(parent,url,label){
  return a
 }
 function nameCell(parent,r){
- if(r.pending)add(parent,'span',r.name)
- else if(r.site)link(parent,r.site,r.name)
- else{add(parent,'span',r.name);add(parent,'small','官网未获取')}
+ const el=!r.pending&&r.site?link(parent,r.site,r.name):add(parent,'span',r.name)
+ el.classList.add('competition-name')
+ if(!r.pending&&!r.site)add(parent,'small','官网未获取')
 }
 function panel(open){
  $('panel').hidden=!open

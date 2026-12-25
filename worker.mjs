@@ -4,7 +4,7 @@ const origin='https://qqffgg888.github.io'
 const headers={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Methods':'GET, POST, OPTIONS','Cache-Control':'no-store','Vary':'Origin'}
 const reply=(data,status=200)=>Response.json(data,{status,headers})
 const day=()=>new Date(Date.now()+28800000).toISOString().slice(0,10)
-const budget=100
+const budget=200
 
 export default {
  async fetch(req,env){

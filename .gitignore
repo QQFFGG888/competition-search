@@ -3,3 +3,9 @@ node_modules/
 .dev.vars*
 .env*
 *.log
+.venv/
+.uv-cache/
+.python/
+__pycache__/
+runtime/
+!.env.example

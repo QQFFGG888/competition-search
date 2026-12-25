@@ -1,135 +1,168 @@
 import {extract} from './extract.mjs'
 import {aliases} from './aliases.mjs'
-const endpoint=''
-if(!endpoint){
- $('mode').disabled=true
- $('go').textContent='联网检索暂未启用'
- $('status').textContent='支持本地解析 PDF / XLSX 和查询名单。联网检索暂未启用，以下为示例数据。'
+
+const local=location.protocol==='file:'||location.hostname.endsWith('.github.io')
+const taskKey='competition-active-v3'
+let config=null, staged=null, uploading=false, active='', running=false
+const manual=()=>[...new Set($('manual').value.split(/\r?\n/).map(n=>n.trim()).filter(Boolean))]
+function enable(){
+ $('go').disabled=uploading||running||(!staged&&!manual().length)||(!local&&!config)
+ $('upload').disabled=uploading
 }
-let items=[],filename='',remaining=null,stopped=false
-const selected=new Set(),results=new Map()
-function matches(){
- const q=norm($('filter').value)
- const direct=items.filter(name=>[name,...aliases(name)].some(s=>norm(s).includes(q)))
- return direct.length?direct:items.filter(name=>match(norm(name),q))
-}
-const cost=()=>$('mode').value==='standard'?5:1
-function totals(){
- const list=matches(),marked=list.filter(s=>selected.has(s)).length
- $('all').checked=marked>0&&marked===list.length
- $('all').indeterminate=marked>0&&marked<list.length
- $('remaining').textContent=remaining===null?'检索服务暂不可用，可先查看名单':'全站今日剩余 '+remaining+' / 100 次'
- const n=selected.size*cost()
- $('cost').textContent='已选 '+selected.size+' 项，最多调用 '+n+' 次'+(remaining!==null&&n>remaining?'，请减少勾选或改用快速检索':'')
- $('showNames').disabled=!items.length
- $('go').disabled=!endpoint||!n||remaining===null||n>remaining
-}
-function choices(){
- $('choices').replaceChildren()
- for(const name of matches()){
-  const label=add($('choices'),'label'),box=add(label,'input')
-  box.type='checkbox'
-  box.checked=selected.has(name)
-  box.onchange=()=>{if(box.checked)selected.add(name);else selected.delete(name);totals()}
-  label.append(name)
+async function api(path,body){
+ const opts={signal:AbortSignal.timeout(60000)}
+ if(body!==undefined){
+  opts.method='POST'
+  if(body instanceof FormData)opts.body=body
+  else{opts.headers={'Content-Type':'application/json'};opts.body=JSON.stringify(body)}
  }
- totals()
+ const response=await fetch('/api/'+path,opts)
+ const result=await response.json().catch(()=>({}))
+ if(!response.ok)throw Error(result.error||(typeof result.detail==='string'?result.detail:'请求未完成，请检查文件或服务状态'))
+ return result
 }
-async function quota(){
- if(!endpoint)return
- try{
-  const res=await fetch(endpoint,{signal:AbortSignal.timeout(10000)})
-  if(!res.ok)throw Error()
-  remaining=(await res.json()).remaining
- }catch{remaining=null}
- totals()
+async function configure(){
+ if(local){
+  $('file').accept='.pdf,.xlsx'
+  $('formats').textContent='PDF 或 XLSX，最大 20 MB'
+  $('hint').textContent='当前仅在浏览器中解析文件，未连接检索服务。'
+  if(!$('provider').textContent.startsWith('服务端版本'))$('provider').prepend('服务端版本 · ')
+  $('status').textContent='当前为本地解析模式，以下为示例数据。'
+ }else{
+  try{
+   config=await api('health')
+   $('remaining').textContent='今日剩余 '+config.remaining+' / '+config.limit+' 次'
+   $('hint').textContent=config.glm?'文件解析失败时，将交由大模型处理':'当前仅使用本地解析。'
+  }catch{
+   config=null
+   $('problem').textContent='连接服务失败，请检查本机服务后重试。'
+  }
+ }
+ $('depth').hidden=!config?.search
+ $('go').textContent=config?.search?'开始检索':'开始解析'
+ enable()
 }
 $('import').onclick=()=>{
+ $('problem').textContent=''
  $('review').showModal()
- choices()
- quota()
-}
-$('showNames').onclick=()=>{
- $('review').close()
- $('query').value=''
- $('only').checked=false
- index=makeIndex(items.map(name=>results.get(name)||{name,past:false,aliases:aliases(name),pending:true}))
- $('caption').textContent=filename||'自定义竞赛目录'
- $('status').textContent='显示导入名单，未检索的赛事仅展示名称。'
- render()
+ configure()
 }
 $('dismiss').onclick=()=>$('review').close()
-$('choose').onclick=()=>$('file').click()
+$('manual').oninput=enable
+$('upload').onclick=()=>$('file').click()
 $('file').onchange=async()=>{
  const file=$('file').files[0]
  if(!file)return
  $('file').value=''
- $('fileinfo').textContent='正在本地解析…'
- $('choose').disabled=true
+ staged=null
+ uploading=true
+ enable()
+ $('problem').textContent=''
+ $('filename').textContent='正在上传…'
  try{
-  const names=await extract(file)
-  if(!names.length)throw Error('未识别到赛事，请粘贴名单或改用带名称列的 XLSX。')
-  items=names
-  filename=file.name
-  selected.clear()
-  results.clear()
-  $('filter').value=''
-  $('fileinfo').textContent=file.name+' · 识别到 '+names.length+' 项，请核对并勾选。'
-  choices()
- }catch(e){$('fileinfo').textContent='解析失败。'+e.message}
- finally{$('choose').disabled=false}
+  if(file.size>20*1024*1024||!file.size)throw Error('文件为空或超过 20 MB')
+  if(local)staged={file}
+  else{
+   const form=new FormData()
+   form.append('file',file)
+   const {id}=await api('upload',form)
+   staged={file,id}
+  }
+  $('filename').textContent=file.name
+  $('formats').textContent=(local?'已选择':'上传完成')+' · 点击更换'
+ }catch(e){
+  $('filename').textContent='重新选择文件'
+  $('formats').textContent='最大 20 MB'
+  $('problem').textContent=e.message
+ }finally{uploading=false;enable()}
 }
-$('append').onclick=()=>{
- const names=$('manual').value.split(/\r?\n/).map(n=>n.trim()).filter(Boolean)
- for(const name of names){if(!items.includes(name))items.push(name);selected.add(name)}
- $('manual').value=''
- $('filter').value=''
- choices()
+function show(rows){
+ index=makeIndex(rows.map(r=>({...r,aliases:r.aliases||aliases(r.name)})))
+ render()
+ if(!rows.length)$('message').textContent=''
 }
-$('filter').oninput=choices
-$('all').onchange=()=>{
- for(const n of matches())if($('all').checked)selected.add(n);else selected.delete(n)
- choices()
+function busy(value){
+ running=value
+ $('import').disabled=value
+ $('stop').hidden=!value||local
+ $('stop').disabled=!active
+ enable()
 }
-$('mode').onchange=totals
-$('stop').onclick=()=>{stopped=true;$('stop').disabled=true}
+function remember(task){
+ try{
+  if(task)sessionStorage.setItem(taskKey,JSON.stringify(task))
+  else sessionStorage.removeItem(taskKey)
+ }catch{}
+}
+async function follow(id){
+ active=id
+ busy(true)
+ let previous='',failures=0
+ while(active===id){
+  try{
+   const result=await api('jobs/'+id)
+   failures=0
+   const key=[result.state,result.completed,result.rows?.length].join('/')
+   if(result.rows&&previous!==key){show(result.rows);previous=key}
+   $('status').textContent=[result.message||result.error||'正在准备解析…',...(result.warnings||[])].join(' · ')
+   if(result.state!=='running')break
+  }catch(e){
+   if(++failures>=5){
+    $('status').textContent='暂时无法读取进度，刷新页面可重试。'
+    active=''
+    busy(false)
+    return
+   }
+   $('status').textContent='正在重新连接任务…'
+  }
+  await new Promise(resolve=>setTimeout(resolve,1100))
+ }
+ remember(null)
+ active=''
+ busy(false)
+}
+$('stop').onclick=async()=>{
+ if(!active)return
+ $('stop').disabled=true
+ try{await api('jobs/'+active+'/stop',{})}
+ catch{$('stop').disabled=false}
+}
 $('go').onclick=async()=>{
- const queue=[...selected],mode=$('mode').value
+ if($('go').disabled)return
+ const names=manual(),mode=document.querySelector('input[name=mode]:checked').value
+ if(names.length>200||names.some(n=>n.length<3||n.length>160||/https?:|[<>@]/i.test(n))){
+  $('problem').textContent='请每行填写一个完整名称（3–160 字），最多 200 行。'
+  return
+ }
+ const source=staged,caption=source?.file.name||'自定义竞赛名单'
  $('review').close()
- $('import').disabled=true
- $('stop').hidden=false
- $('stop').disabled=false
+ busy(true)
+ $('caption').textContent=caption
+ $('status').textContent='正在准备解析…'
  $('only').checked=false
  $('query').value=''
- $('caption').textContent=(filename||'自定义名单')+' · 元宝检索结果由程序提取，请打开查证来源核对原文。'
- stopped=false
- let count=0,error=''
- visible.add('sources')
- for(const name of queue){
-  if(stopped)break
-  $('status').textContent='正在检索 '+(count+1)+' / '+queue.length+' · '+name
-  try{
-   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,mode}),signal:AbortSignal.timeout(75000)})
-   const result=await response.json()
-   if(Number.isInteger(result.remaining))remaining=result.remaining
-   if(!response.ok||!result.row){error=result.error||'服务未返回结果';break}
-   const row=result.row,previous=results.get(name)
-   if(previous&&mode==='wechat'){
-    previous.wechat=row.wechat||previous.wechat
-    previous.sources=[...new Set([...previous.sources,...row.sources])]
-   }else results.set(name,row)
-   selected.delete(name)
-   count++
-   index=makeIndex([...results.values()])
-   render()
-  }catch{error='检索服务连接失败，请稍后重试';break}
-  if(count%10===0&&count<queue.length&&!stopped){
-   $('status').textContent='已完成 '+count+' 项，一分钟后继续检索。'
-   for(let n=0;n<60&&!stopped;n++)await new Promise(r=>setTimeout(r,1000))
+ show([])
+ try{
+  if(local){
+   const values=[...new Set([...(source?await extract(source.file):[]),...names])]
+   show(values.map(name=>({name,pending:true})))
+   $('status').textContent='本地解析完成，共 '+values.length+' 项。'
+   busy(false)
+  }else{
+   const {id}=await api('start',{id:source?.id||'',mode,names})
+   remember({id,caption})
+   staged=null
+   $('filename').textContent='选择文件'
+   $('formats').textContent='PDF、XLSX 或 DOCX，最大 20 MB'
+   $('manual').value=''
+   await follow(id)
   }
- }
- if(!count&&!results.size){index=[];render()}
- $('status').textContent=(error|| (stopped?'已停止':'检索完成'))+' · 本次完成 '+count+' / '+queue.length+' 项。'+(selected.size?'未完成项保留在导入名单中。':'')
- $('stop').hidden=true
- $('import').disabled=false
+ }catch(e){$('status').textContent=e.message;busy(false)}
+}
+if(local)configure()
+else{
+ try{
+  const task=JSON.parse(sessionStorage.getItem(taskKey))
+  if(task?.id){$('caption').textContent=task.caption;show([]);follow(task.id)}
+ }catch{}
 }

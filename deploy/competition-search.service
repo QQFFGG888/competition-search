@@ -1,0 +1,30 @@
+[Unit]
+Description=Competition search FastAPI
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=competition-search
+Group=competition-search
+WorkingDirectory=/opt/competition-search
+EnvironmentFile=/etc/competition-search/.env
+Environment=APP_DATA=/var/lib/competition-search
+Environment=SITE_HOST=__DOMAIN__
+Environment=PYTHONDONTWRITEBYTECODE=1
+StateDirectory=competition-search
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/opt/competition-search/.venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 18721 --workers 1 --no-access-log --forwarded-allow-ips 127.0.0.1
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=100
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+MemoryMax=1200M
+TasksMax=80
+
+[Install]
+WantedBy=multi-user.target
