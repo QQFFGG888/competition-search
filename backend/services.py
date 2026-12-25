@@ -232,6 +232,11 @@ def search(name, mode):
                 raise ServiceError("当天额度不足或日期已切换",429)
             raw = post(SEARCH_URL,"YUANBAO_KEY",body,12)
             response = raw.get("Response",raw)
+            # 元宝限定站点查询无匹配时可能仅返回请求元数据。
+            if (isinstance(response,dict) and not response.get("Error")
+                    and response.get("RequestId") and response.get("Query")
+                    and response.get("Version") and "Pages" not in response):
+                continue
             if not isinstance(response,dict) or response.get("Error") or not isinstance(response.get("Pages"),list):
                 raise ServiceError("元宝未返回有效的网页结果，请检查授权及额度")
             for item in response["Pages"][:10]:

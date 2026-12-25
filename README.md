@@ -1,42 +1,146 @@
-# 高校竞赛报名表
+# 高校竞赛报名表 · Competition Search
+
+把学校发布的学科竞赛目录整理成一张可搜索的报名表。面向本科生和研究生，集中查看哪些竞赛正在报名、下一场何时开放、去哪里报名。
+
+[打开网页版体验](https://qqffgg888.github.io/competition-search/) · [本机运行](#本机运行) · [服务器部署](#服务器部署) · [检索规则](#检索规则)
+
+> 网页体验版可以查看示例、导入目录和提取名称。联网查询最新报名信息需要运行 FastAPI 服务并配置元宝搜索。
+
+## 为什么做这个项目
+
+学校用竞赛认定目录说明哪些赛事可用于综测、推免或创新创业学分认定。学生拿到的往往是一份上百行的表格，真正决定能否赶上报名的时间和入口，却散落在组委会官网、通知附件和公众号里。
+
+| 学生想解决的问题 | 项目怎么做 |
+| --- | --- |
+| 学校认可哪些比赛？ | 从本校目录提取赛事名称，保留学校给出的选赛范围。具体加分和认定条件以校方文件为准。 |
+| 只记得“三创赛”，怎么找全称？ | 支持简称、别名和关键词搜索。点击带 ↗ 的名称直达官网。 |
+| 哪些还来得及报？ | 按北京时间判断状态。正在报名显示橙色，已截止显示灰色，未开始正常显示。可勾选「仅看正在报名」。 |
+| 今年还没发通知，何时关注？ | 月历优先展示已公布月份。缺少本届时间时，参考前两年的报名月或通知月，取较早月份并标注「预计」。 |
+| 查到的日期可信吗？ | 区分全国报名和校内选拔，保留查证来源。无法确认的字段显示「未获取」。 |
+
+例如，某赛事前年 11 月、去年 12 月发布报名通知，今年还没有公告。月历会把它放在 **11 月** 并标注「预计」，方便提前准备。只有确认报名时间后，才会按实际日期判断是否正在报名。
+
+## 如何使用
+
+| 功能 | GitHub Pages 体验版 | FastAPI 服务版 |
+| --- | --- | --- |
+| 文件格式 | PDF、XLSX | PDF、XLSX、DOCX |
+| 文件处理位置 | 当前浏览器 | 运行服务的电脑或服务器 |
+| 联网查询 | 不提供 | 配置元宝密钥后可用 |
+| 模型辅助识别与查证 | 不提供 | 配置智谱密钥后可用 |
+
+1. 点击「导入竞赛目录」，选择不超过 20 MB 的文件，也可以直接粘贴竞赛名称，每行一项。
+2. 服务版上传后先暂存。选择「快速」或「标准」，点击「开始检索」才会解析文件。未配置元宝时，点击「开始解析」仅整理名单。
+3. 回到主表查看进度。服务版支持在原标签页刷新后恢复运行中的任务。点击「停止后续检索」后，已发出的请求会继续完成。
+4. 搜索感兴趣的竞赛，在「字段配置」中按需显示举办单位、官方简介、参赛要求和查证来源。报名时请复核组委会最新通知及本校截止时间。
 
 ## 本机运行
 
-使用 Python 3.12 和 Node.js 18 或以上版本。Node.js 仅执行现有的检索规则，不需要 npm install。Windows 在项目目录运行 `powershell -NoProfile -File .\start.ps1`，然后访问 http://127.0.0.1:18721/ 。首次启动会用 uv 或 Python 启动器准备虚拟环境。需要配置时，复制 .env.example 为 .env 并填入密钥。修改配置后重启。直接双击 HTML 不会启动后端。
+准备 Python 3.12 和 Node.js 18 或更高版本。Node.js 用于执行检索规则，运行 FastAPI 版无需安装 npm 依赖。
 
-点击「导入竞赛目录」选择文件，上传后只暂存，不自动解析。也可粘贴名称，每行一项。选择解析深度并点「开始检索」后，弹窗关闭，服务端先解析，再按名单顺序检索。主表显示进度和已完成的结果。原标签页刷新可恢复执行中的任务。「停止后续检索」会等待已发出的请求完成，剩余赛事标为待检索。
+```bash
+git clone https://github.com/QQFFGG888/competition-search.git
+cd competition-search
+```
 
-支持 PDF、XLSX、DOCX，最大 20 MB。优先使用 pdfplumber、openpyxl 和 python-docx。文件解析阶段正常提取出名称时不调用模型。出错或结果为空时才调用 GLM-5.3-FlashX，提交可恢复的文字或 PDF 页面图像。每份最多处理六个文字批次或六页图片。无法恢复的损坏、加密文件请重新导出。模型结果需对照原文检查。上传文件和解析结果会保存，请勿上传隐私材料。
+只体验名单解析可跳过密钥配置。需要联网时，将 `.env.example` 复制为 `.env`，用编辑器填写以下变量。已有配置时直接编辑，避免覆盖。
 
-## 搜索 Agent
+| 变量 | 用途 |
+| --- | --- |
+| `YUANBAO_KEY` | [元宝搜索 SearchPro](https://search.tencent.com/access) 的 API Key |
+| `GLM_API_KEY` | 智谱 API Key，用于解析失败时的辅助识别及标准模式的原文核验 |
+| `GLM_MODEL` | 默认使用 `glm-5.3-flashx` |
 
-快速模式只用元宝和规则。标准模式查询当年全国报名、官网公告与附件线索、公众号以及前两年通知。若缺少本届完整日期且元宝正文含可复核的候选段落，最多额外调用一次智谱，系统提示词在 backend/search_agent.py。只发送赛事名称和检索所得相关片段，不向检索模型发送上传原件。此调用与文件识别分开计费，不扣元宝次数。
+**Windows PowerShell** 在项目目录启动。首次运行会使用 uv 或 Python 启动器创建虚拟环境。
 
-模型只选来源编号和连续原文。代码复核原文是否存在、有无校内限制，再从同一段提取起止日期。不会仅凭附件标题或摘要填入时间。模型无响应时保留原规则结果。
+```powershell
+powershell -NoProfile -File .\start.ps1
+```
 
-## 额度和数据
+**Linux / macOS** 在项目目录运行以下命令。
 
-- 元宝按北京时间自然日计数。全站 200 次，标准检索近三年公告和公众号，每项最多 5 次。快速检索只查今年报名通知，每项最多 1 次。每次请求发出前扣减，失败也计数。相同名称和模式的成功查询缓存 6 小时，不跨自然日。额度不足时保留现有结果并停止。
-- 复用 search.mjs 生成查询并处理元宝返回的网页内容及附件链接。没有单独下载所有附件。排除疑似校内安排，不能确认的时间显示未获取。公众号链接仅供核查，不能据此断言账号已认证。预计报名月不表示已开放。提交报名请复核最新官方原文。
-- 本机 runtime/uploads 保存原件，runtime/app.sqlite3 保存任务、结果、额度和缓存。原件和任务没有自动删除策略。仅 docs 目录作为静态站点。任务链接含随机 ID，不要分享。不要将 .env、runtime 或整个工作目录公开。
-- 本部署只运行一个 Uvicorn 进程和一个 SQLite 库。不要并行启用旧 Worker 或多台服务器，否则各自的额度独立。每日限额仅约束元宝。开放给校外人员前，应结合智谱控制台设置费用与访问限制，并确定上传文件的保留期限。
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 18721
+```
 
-## Ubuntu 24.04 部署
+打开 [本机报名表](http://127.0.0.1:18721/) 或 [健康检查](http://127.0.0.1:18721/api/health)。修改密钥后重启服务。`search` 和 `glm` 为 `true` 仅表示已加载配置。首次联调建议先用一项赛事验证实际返回结果。
 
-使用独立主机或不冲突的域名。将 DNS 指向服务器，确保 HTTP 80、HTTPS 443 可从公网访问，端口 18721 仅本机使用。解压后进入 competition-search 目录。使用下面命令时替换域名和邮箱。脚本会安装系统依赖、配置站点、接受 Let's Encrypt 服务条款，申请证书并开启续期。首次部署若不存在 .env，脚本将隐藏输入两把密钥。留空会关闭对应服务。
+## 检索规则
+
+### 从目录提取名称
+
+服务端优先用 pdfplumber、openpyxl 和 python-docx 读取表格与正文，识别名称列、去重并过滤部分说明条款。解析报错或结果为空时，若已配置智谱，才会将可恢复的文字或 PDF 页面图像提交给模型。每份最多处理六批文字或六页图像。加密、严重损坏或超长的文件建议先重新导出或拆分。
+
+### 从公告核对报名时间
+
+| 解析深度 | 查询范围 | 每项元宝调用上限 |
+| --- | --- | ---: |
+| 快速 | 当年报名通知，适合先筛查长名单 | 1 次 |
+| 标准 | 当年全国报名、官网公告与附件线索、公众号、前两年通知 | 5 次 |
+
+查询词由 [检索规则](search.mjs) 生成。例如，三创赛重点查参赛队报名，避免把高校备案时间当成学生报名时间。数学建模竞赛重点查参赛队注册和资格审查，排除校内选拔安排。
+
+标准模式下，若缺少本届完整日期且存在可核查的候选段落，[搜索 Agent](backend/search_agent.py) 最多额外调用一次智谱。模型从检索片段中选择来源和连续原文，程序再核对引文、报名对象和起止日期。模型失败时保留规则结果。此步骤仅发送赛事名称和相关检索片段。
+
+**结果边界**　检索以元宝返回的网页内容为依据，不能保证下载并读完所有附件。公众号链接供人工查证，账号认证情况需自行核实。往届信息只追溯前两年。校内报名可能早于全国截止时间。
+
+### 额度与缓存
+
+- 元宝全站每天 200 次，按北京时间自然日计数。发出请求前扣减，失败也计数。当天相同名称、相同模式的成功查询缓存 6 小时。
+- 无缓存且额度充足时，200 次可完成 40 项标准检索或 200 项快速检索。剩余额度不足时停止后续检索，保留已有结果。
+- 智谱单独计费，不受元宝额度约束。公开部署前请设置相应的费用与访问限制。
+
+## 服务器部署
+
+适用于 Ubuntu 24.04。将独立子域名解析到服务器，放通 TCP 80 和 443。后端仅监听本机 18721。上线前请确认域名及备案手续已满足所在地要求。
+
+在项目根目录运行，替换示例域名和证书邮箱。脚本会安装依赖、配置 Nginx 和 systemd，接受 Let's Encrypt 服务条款并申请可自动续期的证书。
 
 ```bash
 sudo bash deploy/deploy.sh contests.example.edu admin@example.edu
 ```
 
-配置保存在 /etc/competition-search/.env，原件与数据库在 /var/lib/competition-search/。服务安装到 /opt/competition-search。重复部署会保留服务配置和数据库。更换密钥后执行 `sudo systemctl restart competition-search`。用 `sudo nginx -t`、`sudo systemctl status competition-search` 和 `sudo certbot renew --dry-run` 检查部署。
+首次安装会优先读取项目目录中的 `.env`，没有该文件时提示隐藏输入两把密钥。再次部署沿用已有服务器配置和数据库。修改服务器密钥后执行 `sudo systemctl restart competition-search`。
 
-## 接口与测试
+```bash
+sudo nginx -t
+sudo systemctl is-active competition-search nginx
+curl -fsS https://contests.example.edu/api/health
+sudo certbot renew --dry-run
+```
 
-- GET /api/health 查看服务配置状态与当天剩余额度。响应不含密钥。
-- POST /api/upload 仅提交表单字段 file，返回暂存 id。POST /api/start 提交 JSON，包含 id、mode（standard 或 quick）和可选的 names 数组。只粘贴名称可不传 id。GET /api/jobs/{id} 查询 uploaded、running、done 或 error，POST /api/jobs/{id}/stop 请求停止。
-- POST /api/search 接收 JSON，例如 {"name":"中国研究生电子设计竞赛","mode":"quick"}。mode 可选 standard、quick、wechat。
-- 在虚拟环境执行 `python -m unittest discover -s tests -v`。测试使用临时数据库和模拟模型与搜索接口，不消耗真实额度。
+| 内容 | 本机 | Ubuntu 脚本部署 |
+| --- | --- | --- |
+| 服务配置 | `.env` | `/etc/competition-search/.env` |
+| 上传原件 | `runtime/uploads/` | `/var/lib/competition-search/uploads/` |
+| 任务、结果、缓存与额度 | `runtime/app.sqlite3` | `/var/lib/competition-search/app.sqlite3` |
+| 网页目录 | `docs/` | `/opt/competition-search/docs/` |
+
+仅公开网页目录。上传原件和任务没有自动删除策略，请勿上传含个人隐私的材料，勿分享含任务 ID 的链接。维护者应确定数据保留期限，避免提交密钥、数据库和上传文件。
+
+当前使用单个 Uvicorn 进程与 SQLite。仓库中的旧版 Worker 无需同时启用。多个独立实例不会共享额度。
+
+## 开发与测试
+
+前端由 [页面](docs/index.html) 和 [任务交互](docs/app.mjs) 组成。[FastAPI](backend/main.py) 接收上传并创建任务，[文件解析](backend/parse.py)、[检索服务](backend/services.py) 和 [SQLite 存储](backend/store.py) 分别处理名称提取、外部调用与结果保存。
+
+| 接口 | 用法 |
+| --- | --- |
+| `GET /api/health` | 查看配置状态、每日上限和剩余额度 |
+| `POST /api/upload` | 用 multipart 表单字段 `file` 上传，返回暂存 `id` |
+| `POST /api/start` | 提交 `id` 或 `names` 数组，指定 `mode` 为 `quick` 或 `standard` |
+| `GET /api/jobs/{id}` | 查询任务状态、结果与提示。状态包括 `uploaded`、`running`、`done`、`error` |
+| `POST /api/jobs/{id}/stop` | 停止后续检索 |
+| `POST /api/search` | 查询单项，例如 `{"name":"中国研究生电子设计竞赛","mode":"quick"}`。该接口还支持 `standard` 和 `wechat` |
+
+在已激活的虚拟环境中执行以下命令。自动化测试使用临时数据库和模拟接口，不消耗实际 API 额度。
+
+```bash
+python -m unittest discover -s tests -v
+```
 
 ## 调整前的快速检索抽测
 

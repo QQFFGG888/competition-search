@@ -128,6 +128,18 @@ class AppTests(unittest.TestCase):
         self.assertEqual(len(q),1)
         self.assertIn("参赛队报名时间",q[0]["Query"])
 
+    def test_empty_site(self):
+        def reply(url,key,body,timeout):
+            if body.get("Site"):
+                return {"Response":{"RequestId":"test","Query":body["Query"],"Version":"v1"}}
+            return {"Response":{"Pages":[]}}
+        with patch.object(services,"post",side_effect=reply) as api:
+            res=self.client.post("/api/search",json={"name":"全国大学生数学建模竞赛"})
+            self.assertEqual(res.status_code,200)
+            self.assertEqual(api.call_count,5)
+        with patch.object(services,"post",return_value={"Response":{"Error":{"Code":"Denied"}}}):
+            self.assertEqual(self.client.post("/api/search",json={"name":"三创赛"}).status_code,502)
+
     def test_search(self):
         year=int(store.today()[:4])
         name="全国大学生数学建模竞赛"
