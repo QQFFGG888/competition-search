@@ -1,18 +1,17 @@
 const normalized=s=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
 const short=name=>name.split('——').at(-1)
 import {entry} from './docs/aliases.mjs'
+const EXCLUDE='exclude:baike.baidu.com|news.qq.com|sohu.com|163.com|weibo.com|zhihu.com'
 export function queries(name,mode,today){
  const y=Number(today.slice(0,4)),q=short(name)
- const make=(text,range,site)=>({Query:q+' '+text,Mode:0,Cnt:10,Freshness:range,NeedContent:true,Deeplinks:true,...(site?{Site:site}:{})})
+ const make=(text,range,cnt=30)=>({Query:text,Mode:0,Cnt:cnt,Freshness:range,NeedContent:true,Deeplinks:true,Site:EXCLUDE})
  const range=n=>n+'-01-01,'+(n===y?today:n+'-12-31')
- const wechat=make('报名通知 参赛要求 组委会',(y-2)+'-01-01,'+today,'mp.weixin.qq.com')
- if(mode==='wechat')return [wechat]
- const hint=/数学建模/.test(q)?'报名和参赛须知 参赛队报名注册及资格审查 时间表':/电子商务/.test(q)?'竞赛规则 参赛队报名时间 全国统一报名':'参赛队报名时间 报名通道 开通 截止日期 延期通知'
- const first=make(y+' 组委会 '+hint,range(y))
- const official=entry(name)?.[2]?.split('/')[0].replace(/^www\./,'')
+ const all=(y-2)+'-01-01,'+today
+ if(mode==='wechat')return [make(y+' '+q+' 报名通知 公众号',all,20)]
+ const first=make(y+' '+q,range(y))
  if(mode==='quick')return [first]
- return [first,make(y+' 报名通知 章程 附件 报名时间表 更正',range(y),official||'edu.cn'),wechat,
-  ...[y-1,y-2].map(n=>make(n+' 参赛队报名时间 报名通知 官网',range(n)))]
+ return [first,make(y+' '+q+' 报名通知 参赛要求 附件',range(y)),
+  make((y-1)+' '+q+' 报名通知',range(y-1),20)]
 }
 const pad=n=>String(n).padStart(2,'0')
 function stamp(y,m,d,h,min){
