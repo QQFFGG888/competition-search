@@ -1,0 +1,2423 @@
+[
+ {
+  "name": "中国国际大学生创新大赛",
+  "aliases": [
+   "互联网+",
+   "国创赛"
+  ],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://jw.beijing.gov.cn/tzgg/202609/t20260907_4853620.html",
+   "https://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html",
+   "https://jwc.shmtu.edu.cn/2026/0822/c12524a295959/page.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 1,
+  "category": "Ⅰ类",
+  "code": "1010",
+  "sourceName": "中国国际大学生创新大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "“挑战杯”中国大学生创业计划竞赛",
+  "aliases": [
+   "小挑",
+   "挑战杯创业赛"
+  ],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://xxgk.dhu.edu.cn/2026/0427/c1482a375297/page.htm",
+   "https://tuanwei.guc.edu.cn/wxdt/2026/3/ba8c65d8a31940e991805a26b0a8df89.htm",
+   "https://ytw.mycc.edu.cn/info/1086/2351.htm",
+   "https://www.snnu.edu.cn/info/1015/100864.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 2,
+  "category": "Ⅰ类",
+  "code": "1020",
+  "sourceName": "“挑战杯”中国大学生创业计划竞赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "“挑战杯”全国大学生课外学术科技作品竞赛",
+  "aliases": [
+   "大挑",
+   "挑战杯学术赛"
+  ],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://tuanwei.shnu.edu.cn/2d/e0/c26748a863712/page.htm",
+   "http://sdufe.edu.cn/info/1068/24203.htm",
+   "https://www.hfuu.edu.cn/tw/6a/6e/c8870a158318/page.htm",
+   "https://jg.qust.edu.cn/info/1009/14078.htm",
+   "https://msc.nuaa.edu.cn/2026/1106/c18662a417047/page.htm",
+   "https://sam.pkusz.edu.cn/info/1036/2727.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 3,
+  "category": "Ⅰ类",
+  "code": "1030",
+  "sourceName": "“挑战杯”全国大学生课外学术科技作品竞赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "“创青春”全国大学生创业大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "no": 4,
+  "category": "Ⅰ类",
+  "code": "1040",
+  "sourceName": "“创青春”全国大学生创业大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "“创青春”中国青年创新创业大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "start": "",
+  "end": "",
+  "no": 5,
+  "category": "Ⅰ类",
+  "code": "1050",
+  "sourceName": "“创青春”中国青年创新创业大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "中国研究生创新实践系列大赛——中国研究生电子设计竞赛",
+  "aliases": [
+   "研电赛",
+   "研电",
+   "研究生电赛"
+  ],
+  "past": false,
+  "months": {
+   "2026": {
+    "month": 4,
+    "kind": "报名",
+    "url": "https://cpipc.acge.org.cn/cw/detail/6/2c9080179d4d9dbe019d671507b717f5"
+   }
+  },
+  "sources": [
+   "https://cpipc.acge.org.cn/cw/detail/6/2c9080179d4d9dbe019d671507b717f5",
+   "https://cpipc.acge.org.cn/cw/contestNews/detail/6/2c9080159d283d36019d29051ab800d2",
+   "https://yjsy.xaut.edu.cn/info/1068/4973.htm",
+   "https://yjs.tust.edu.cn/tzgg/5b4c23ffe83c47878b20e43d5bd62047.htm",
+   "https://cpipc.acge.org.cn/cw/contestNews/detail/6/2c9080179d4d9dbe019d671507b717f5",
+   "https://cpipc.acge.org.cn/cw/detail/6/2c9080159d283d36019d29051ab800d2"
+  ],
+  "site": "https://cpipc.acge.org.cn/cw/hp/6/",
+  "start": "2026-04-03",
+  "end": "2026-06-20",
+  "host": "中国学位与研究生教育学会 中国电子学会",
+  "eligibility": "国内具有正式研究生学籍的在读研究生和已确认录取资格的大四本科生；竞赛以参赛队为基本报名单位，不接受个人报名",
+  "intro": "中国研究生电子设计竞赛是面向全国高等院校在读研究生的一项创新实践大赛，秉承\"激励创新、鼓励创业、提高素质、强化实践\"的宗旨。竞赛分为技术竞赛和商业计划书专项赛两大部分，技术竞赛含开放赛道、应用赛道及专项赛题，两部分相互独立，组队、报名、评审、奖励工作均分开进行。报名通道于2026年4月3日开通，报名及作品提交截止时间为2026年6月20日，预计7月初举办初赛，8月中旬举办全国总决赛。",
+  "edition": "第二十一届",
+  "year": "2026",
+  "no": 6,
+  "category": "Ⅱ类",
+  "code": "2010",
+  "sourceName": "中国研究生创新实践系列大赛——中国研究生电子设计竞赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "中国研究生创新实践系列大赛——全国研究生数学建模竞赛",
+  "aliases": [
+   "华为杯",
+   "研数模",
+   "研究生数模",
+   "竞赛"
+  ],
+  "past": false,
+  "months": {
+   "2026": {
+    "month": 6,
+    "kind": "报名",
+    "url": "https://cpipc.acge.org.cn/cw/contestNews/detail/4/2c9080189dcfa24e019dddacc24a1314"
+   }
+  },
+  "sources": [
+   "https://www.tjcu.edu.cn/info/1080/25857.htm",
+   "https://cpipc.acge.org.cn/cw/contestNews/detail/4/2c9080189dcfa24e019dddacc24a1314",
+   "https://jcxb.usst.edu.cn/2026/0817/c18415a369552/page.htm",
+   "https://www.dhu.edu.cn/2026/0530/c5974a426599/page.htm",
+   "https://yjs.cust.edu.cn/yytz/yg/04c950e6434d4224b696f9870ef38e91.htm"
+  ],
+  "site": "https://cpipc.acge.org.cn/cw/hp/4/",
+  "start": "2026-06-01 08:00",
+  "end": "2026-09-19 17:00",
+  "host": "",
+  "eligibility": "",
+  "intro": "",
+  "edition": "第二十三届",
+  "year": "2026",
+  "no": 7,
+  "category": "Ⅱ类",
+  "code": "2020",
+  "sourceName": "中国研究生创新实践系列大赛——全国研究生数学建模竞赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "中国研究生创新实践系列大赛——中国研究生智慧城市技术与创意设计大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://grad.cnu.edu.cn/py1/xscx/9c8042aa8e52422b8fef94a680277e43.htm",
+   "https://www.graduate.nuaa.edu.cn/2026/0710/c2145a405260/page.htm",
+   "https://yjsy.ecut.edu.cn/34/0b/c7119a144395/page.htm",
+   "https://gs.bigc.edu.cn/tz/feea8a5a985e4c5c84ad291e6577be46.htm",
+   "https://grd.bit.edu.cn/pygz/cxpy/tzgg_cxpy/564246339f5e40d68d95111861dccfc3.htm",
+   "https://www.gs.sjtu.edu.cn/post/detail/Z3MzNzM4"
+  ],
+  "start": "",
+  "end": "",
+  "no": 8,
+  "category": "Ⅱ类",
+  "code": "2030",
+  "sourceName": "中国研究生创新实践系列大赛——中国研究生智慧城市技术与创意设计大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "中国研究生创新实践系列大赛——中国研究生公共管理案例大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://grs.henu.edu.cn/info/1932/57262.htm",
+   "https://mpajzw.ruc.edu.cn/node/2472",
+   "https://spa.ccnu.edu.cn/info/1166/16840.htm",
+   "https://mpa.nufe.edu.cn/info/1033/1703.htm",
+   "https://csuspa.csu.edu.cn/info/1003/7471.htm",
+   "https://yjs.hbucm.edu.cn/info/1026/10161.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 9,
+  "category": "Ⅱ类",
+  "code": "2040",
+  "sourceName": "中国研究生创新实践系列大赛——中国研究生公共管理案例大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "中国研究生创新实践系列大赛——中国研究生未来飞行器创新大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://www.guet.edu.cn/gra/2026/0618/c6074a155930/page.htm",
+   "https://gs.xjtu.edu.cn/info/1146/11506.htm",
+   "https://yjs.tust.edu.cn/szjy/gztzsz/50054b5ee14a4447953b72d59ec66004.htm",
+   "https://cxcyxy.sylu.edu.cn/info/1089/3315.htm",
+   "https://hkyh.nuc.edu.cn/info/1054/11057.htm",
+   "https://www.graduate.nuaa.edu.cn/2026/0618/c2145a402121/page.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 10,
+  "category": "Ⅱ类",
+  "code": "2050",
+  "sourceName": "中国研究生创新实践系列大赛——中国研究生未来飞行器创新大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "中国研究生创新实践系列大赛——中国研究生机器人创新设计大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://adge.cqjtu.edu.cn/info/1042/5370.htm",
+   "https://me.usst.edu.cn/2026/0703/c12289a368045/page.htm",
+   "https://cie.nwafu.edu.cn/dtytz/tzgg/5c71c2ffb57b413aa89994c98c128a80.htm",
+   "http://cxzx.neu.edu.cn/2026/0625/c1509a456938/pagem.htm",
+   "https://mec.ysu.edu.cn/info/1130/20933.htm",
+   "https://gs.bigc.edu.cn/tz/b971ce4852574fa1b74012699bf97281.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 11,
+  "category": "Ⅱ类",
+  "code": "2060",
+  "sourceName": "中国研究生创新实践系列大赛——中国研究生机器人创新设计大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "中国研究生创新实践系列大赛——中国研究生人工智能创新大赛",
+  "aliases": [
+   "大赛"
+  ],
+  "past": false,
+  "months": {
+   "2026": {
+    "month": 5,
+    "kind": "报名",
+    "url": "https://cpipc.acge.org.cn/cw/contestNews/detail/2c9088a5696cbf370169a3f8101510bd/2c9080179e403028019e4963ef9f149e"
+   }
+  },
+  "sources": [
+   "https://grad.cnu.edu.cn/py1/xscx/760f44c6a42448078f819503ac7937f3.htm",
+   "https://gs.xjtu.edu.cn/info/1146/11512.htm",
+   "https://gradschool.ustc.edu.cn/article/3485",
+   "https://cxcyxy.sylu.edu.cn/info/1089/3314.htm",
+   "https://cpipc.acge.org.cn/cw/contestNews/detail/2c9088a5696cbf370169a3f8101510bd/2c9080179e403028019e4963ef9f149e",
+   "https://yjsc.xtu.edu.cn/info/1059/10102.htm"
+  ],
+  "start": "2026-05-22",
+  "end": "2026-08-25",
+  "site": "https://cpipc.acge.org.cn/",
+  "host": "",
+  "eligibility": "",
+  "intro": "",
+  "edition": "第八届",
+  "year": "2026",
+  "no": 12,
+  "category": "Ⅱ类",
+  "code": "2070",
+  "sourceName": "中国研究生创新实践系列大赛——中国研究生人工智能创新大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "中国研究生创新实践系列大赛——中国研究生能源装备创新设计大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://cxcy.sut.edu.cn/info/1098/9192.htm",
+   "https://hxhg.uzz.edu.cn/info/1009/4117.htm",
+   "https://gra.hnu.edu.cn/info/1050/10531.htm",
+   "https://gs.jhun.edu.cn/82/59/c2093a229977/page.htm",
+   "https://grad.cnu.edu.cn//py1/xscx/9aafbd0a1f3f4aaea64e3457e27dbf9f.htm",
+   "https://www.gs.sjtu.edu.cn/post/detail/Z3MzNzM2"
+  ],
+  "start": "",
+  "end": "",
+  "no": 13,
+  "category": "Ⅱ类",
+  "code": "2080",
+  "sourceName": "中国研究生创新实践系列大赛——中国研究生能源装备创新设计大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "中国研究生创新实践系列大赛——中国研究生乡村振兴科技强农+创新大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://yjsc.bua.edu.cn/info/1089/6021.htm",
+   "https://cxcy.gsau.edu.cn/info/1010/5375.htm",
+   "https://gs.xjtu.edu.cn/info/1146/11499.htm",
+   "https://lf.scau.edu.cn/2026/0617/c888a437694/page.htm",
+   "https://yjsb.usts.edu.cn/info/1075/4571.htm",
+   "https://csuspa.csu.edu.cn/info/1003/7707.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 14,
+  "category": "Ⅱ类",
+  "code": "2090",
+  "sourceName": "中国研究生创新实践系列大赛——中国研究生乡村振兴科技强农+创新大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "中国研究生创新实践系列大赛——中国研究生创“芯”大赛",
+  "aliases": [
+   "大赛"
+  ],
+  "past": false,
+  "months": {
+   "2026": {
+    "month": 3,
+    "kind": "报名",
+    "url": "https://cpipc.acge.org.cn/cw/contestNews/detail/10/2c9080189cfe726d019d054d2da806ee"
+   }
+  },
+  "sources": [
+   "https://cpipc.acge.org.cn/cw/contestNews/detail/10/2c9080189cfe726d019d054d2da806ee",
+   "https://yjsb.zafu.edu.cn/info/1086/10740.htm",
+   "https://yjs.nwu.edu.cn/info/1123/5438.htm",
+   "https://gs.xjtu.edu.cn/info/1179/11360.htm",
+   "https://gra.cdut.edu.cn/info/1018/5769.htm",
+   "https://cpipc.acge.org.cn/cw/detail/10/2c9080189cfe726d019d054d2da806ee"
+  ],
+  "start": "2026-03-20",
+  "end": "2026-06-30",
+  "site": "https://cpipc.acge.org.cn/cw/hp/10",
+  "host": "",
+  "eligibility": "中国大陆、港澳台地区高等院校及科研院所的在读硕士、博士研究生和已取得研究生入学资格的本科毕业生(需提供保研资格证明或研究生录取证明)及海外高校在读研究生均可参赛",
+  "intro": "中国研究生创“芯”大赛（以下简称“大赛”）是面向全国高等院校及科研院所在读研究生的一项团体性、高水平的芯片领域创新实践活动。大赛紧扣产业发展战略需求，聚焦核心关键技术，服务培养国家高层次芯片拔尖人才。",
+  "edition": "第九届",
+  "year": "2026",
+  "no": 15,
+  "category": "Ⅱ类",
+  "code": "2100",
+  "sourceName": "中国研究生创新实践系列大赛——中国研究生创“芯”大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "中国研究生创新实践系列大赛——中国研究生网络安全创新大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://graduate.cqu.edu.cn/info/1394/19239.htm",
+   "https://yjs.hbucm.edu.cn/info/1026/11561.htm",
+   "https://www.graduate.nuaa.edu.cn/2026/0710/c2145a405257/page.htm",
+   "https://yjsc.xtu.edu.cn/info/1018/10148.htm",
+   "https://grd.bit.edu.cn/pub/swzxyjsy/pygz/cxpy/tzgg_cxpy/23608f4cf26643d7a20c79eaca362b9f.htm",
+   "https://grad.cnu.edu.cn/py1/xscx/6026bdabf54a436ba423dbd490454de2.htm"
+  ],
+  "start": "2026-06-18",
+  "end": "2026-12-27",
+  "no": 16,
+  "category": "Ⅱ类",
+  "code": "2101",
+  "sourceName": "中国研究生创新实践系列大赛——中国研究生网络安全创新大赛",
+  "ragBuilt": "2026-12-26",
+  "host": "中国学位与研究生教育学会",
+  "edition": "第五届",
+  "year": "2026",
+  "eligibility": "每支参赛队伍由1-4名学生和1名指导教师组成。参赛学生一般应为正式注册的在读研究生（含全日制及非全日制硕士生、博士生）、本研贯通培养的学生、已取得读研资格（以研究生所在学校为参赛单位）的本科毕业生。参赛队伍中若有本科生参加，须由研究生作为队长注册且本科生比例不高于50%。不允许跨校、跨单位组队参赛。",
+  "intro": "中国研究生网络安全创新大赛是“中国研究生创新实践系列大赛”主题赛事之一，由教育部学位管理与研究生教育司指导、中国学位与研究生教育学会主办，哈尔滨工业大学、哈尔滨市委组织部承办，是面向全国在读研究生的团体性网络空间安全相关专业创新实践活动。大赛以“汇聚专业英才 共建网络安全”为理念，设揭榜挑战赛、创意作品赛和实网对抗赛三项赛道。报名时间2026年6月18日至10月18日23:59，决赛拟于2026年"
+ },
+ {
+  "name": "中国研究生创新实践系列大赛——中国研究生“双碳”创新与创意大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://gs.sjtu.edu.cn/post/detail/Z3MzNzM0",
+   "https://www.graduate.nuaa.edu.cn/_t318/2026/0711/c2145a405264/page.htm",
+   "https://gsnews.swjtu.edu.cn/info/1677/34414.htm",
+   "https://sme.swjtu.edu.cn/info/1098/65531.htm",
+   "https://yepeida.bupt.edu.cn/info/1001/2108.htm",
+   "https://grd.bit.edu.cn/pygz/cxpy/tzgg_cxpy/d87ddf979eaf4c1fa206cd6a20d559d4.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 17,
+  "category": "Ⅱ类",
+  "code": "2102",
+  "sourceName": "中国研究生创新实践系列大赛——中国研究生“双碳”创新与创意大赛",
+  "ragBuilt": "2026-12-26",
+  "host": "中国学位与研究生教育学会",
+  "edition": "第五届",
+  "year": "2026",
+  "eligibility": "凡具有正式学籍的国(境)内外研究生(包括非全日制)、已获得研究生录取资格的本科生均可参赛",
+  "intro": "中国研究生“双碳”创新与创意大赛是由中国学位与研究生教育学会主办的“中国研究生创新实践系列大赛”主题赛事之一，旨在提升研究生在碳达峰碳中和领域的知识积累、创新研究和实践能力，提高研究生培养质量，助力国家培养“双碳”领域的高层次创新人才，推动产学研深度融合和碳中和科技成果转化，服务国家碳达峰碳中和重大战略需求。本届大赛由西北工业大学承办，清华大学碳中和研究院为秘书处单位，设常设赛道、年度特色赛道（绿"
+ },
+ {
+  "name": "中国研究生创新实践系列大赛——中国研究生金融科技创新大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "no": 18,
+  "category": "Ⅱ类",
+  "code": "2103",
+  "sourceName": "中国研究生创新实践系列大赛——中国研究生金融科技创新大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "中国研究生创新实践系列大赛——中国研究生“美丽中国”创新设计大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://grd.bit.edu.cn/pygz/cxpy/tzgg_cxpy/6070761bd7a84a2799290d6f234a0844.htm",
+   "https://ylxy.nwafu.edu.cn/tzgg/5939b002d56d4e9cb05b8b18ff31096c.htm",
+   "https://gradschool.zstu.edu.cn/info/1029/8631.htm",
+   "https://www.graduate.nuaa.edu.cn/2026/0711/c2145a405262/page.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 19,
+  "category": "Ⅱ类",
+  "code": "2104",
+  "sourceName": "中国研究生创新实践系列大赛——中国研究生“美丽中国”创新设计大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "中国研究生创新实践系列大赛——中国研究生工程管理案例大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://graduate.sysu.edu.cn/article/605"
+  ],
+  "start": "",
+  "end": "",
+  "no": 20,
+  "category": "Ⅱ类",
+  "code": "2105",
+  "sourceName": "中国研究生创新实践系列大赛——中国研究生工程管理案例大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "中国研究生创新实践系列大赛——中国研究生企业管理创新大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://mba.hebut.edu.cn/xysh/xsss/2135a04961e9407785ce33a8811c66fe.html",
+   "https://stusom.zju.edu.cn/api/cms/artView/807731820153147392/819983666901028864/499461348524033",
+   "https://njg.jxust.edu.cn/info/1036/5197.htm",
+   "https://sem.bupt.edu.cn/info/1081/8023.htm",
+   "https://gsnews.swjtu.edu.cn/info/1677/34564.htm",
+   "https://jg.qust.edu.cn/info/1009/14120.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 21,
+  "category": "Ⅱ类",
+  "code": "2106",
+  "sourceName": "中国研究生创新实践系列大赛——中国研究生企业管理创新大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "中国研究生创新实践系列大赛——中国研究生操作系统开源创新大赛",
+  "aliases": [
+   "大赛"
+  ],
+  "past": false,
+  "months": {
+   "2026": {
+    "month": 5,
+    "kind": "报名",
+    "url": "https://cpipc.acge.org.cn/cw/contestNews/detail/2c9080178c7c917b018d1b1a0af61cd6/2c9080179dcfa227019e297e87857f34?page=0"
+   }
+  },
+  "sources": [
+   "https://news.lzu.edu.cn/info/1056/1140155.htm",
+   "https://yjsc.bua.edu.cn/info/1151/6018.htm",
+   "https://cpipc.acge.org.cn/cw/contestNews/detail/2c9080178c7c917b018d1b1a0af61cd6/2c9080179dcfa227019e297e87857f34?page=0",
+   "https://www.gs.sjtu.edu.cn/post/detail/Z3MzNzI5",
+   "https://cpipc.acge.org.cn/cw/contestNews/detail/2c9080178c7c917b018d1b1a0af61cd6/2c9080179dcfa227019e297e87857f34",
+   "https://computer.hdu.edu.cn/2026/0522/c12269a296856/page.htm"
+  ],
+  "start": "2026-05-15",
+  "end": "2026-07-28 17:00",
+  "site": "https://cpipc.acge.org.cn/",
+  "host": "教育部学位管理与研究生教育司指导、中国学位与研究生教育学会",
+  "eligibility": "",
+  "intro": "",
+  "edition": "第三届",
+  "year": "2026",
+  "no": 22,
+  "category": "Ⅱ类",
+  "code": "2107",
+  "sourceName": "中国研究生创新实践系列大赛——中国研究生操作系统开源创新大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "其他中国研究生创新实践系列大赛主题竞赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "no": 23,
+  "category": "Ⅱ类",
+  "code": "2110",
+  "sourceName": "其他中国研究生创新实践系列大赛主题竞赛",
+  "ragBuilt": "2026-12-26",
+  "host": "西安交通大学",
+  "start": "2026-09-23 08:00",
+  "end": "2026-09-27 12:00",
+  "edition": "第二十三届",
+  "year": "2026",
+  "eligibility": "中国（含港澳台地区）高校、科研院所的在读研究生（硕士生、博士生）和将于2026年秋季学期入学的研究生（硕士生、博士生），以及国外大学在读研究生和国内大学在读国际学生；研究生组队参赛（每队3人，专业不限），除2026级研究生外，其他年级研究生不允许跨校、跨单位组队参赛"
+ },
+ {
+  "name": "全国大学生节能减排社会实践与科技竞赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://youth.scnu.edu.cn/announce/2026/0325/18991.html",
+   "https://jxxy.qzc.edu.cn/2026/0401/c1364a82767/page.htm",
+   "https://pmc.whu.edu.cn/info/1089/177181.htm",
+   "https://www.lnpu.edu.cn/info/1431/107871.htm",
+   "https://energy.hust.edu.cn/info/1116/7580.htm",
+   "https://zhxy.nwsuaf.edu.cn/bksjy/jxdt/89ef9706157740deab11c1ca04334117.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 24,
+  "category": "Ⅱ类",
+  "code": "2120",
+  "sourceName": "全国大学生节能减排社会实践与科技竞赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生化学实验邀请赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "no": 25,
+  "category": "Ⅱ类",
+  "code": "2130",
+  "sourceName": "全国大学生化学实验邀请赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国高等医学院校大学生临床技能竞赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "no": 26,
+  "category": "Ⅱ类",
+  "code": "2140",
+  "sourceName": "全国高等医学院校大学生临床技能竞赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生机械创新设计大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "http://sy.cxxy.seu.edu.cn/js/ShowJingSaiXm.aspx?ItemNo=8819C85660C45205",
+   "https://jwc.taru.edu.cn/info/1002/4458.htm",
+   "https://jwc.tiangong.edu.cn/2026/0316/c1328a113150/page.htm",
+   "https://jxxy.zua.edu.cn/info/1003/2611.htm",
+   "https://www.cqvtu.edu.cn/info/1421/40481.htm",
+   "https://me.wtu.edu.cn/info/1050/15444.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 27,
+  "category": "Ⅱ类",
+  "code": "2150",
+  "sourceName": "全国大学生机械创新设计大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生结构设计竞赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://www.hljut.edu.cn/info/1902/4852.htm",
+   "https://cxcy.dlufe.edu.cn/content/20266/37003.shtml",
+   "https://lzjtu.edu.cn/info/1062/17329.htm",
+   "https://tumu.hebeu.edu.cn/info/1988/14218.htm",
+   "https://tmgc.lzxk.edu.cn/info/1184/3050.htm",
+   "https://jwc.shnu.edu.cn/f2/68/c17118a848488/page.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 28,
+  "category": "Ⅱ类",
+  "code": "2160",
+  "sourceName": "全国大学生结构设计竞赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生智能汽车竞赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://jwc.hnsyu.edu.cn/info/1361/18822.htm",
+   "https://zhxy.nwsuaf.edu.cn/bksjy/jxdt/5c97237474824d79943850c772ead3e2.htm",
+   "https://jwc.nepu.edu.cn/info/1162/16052.htm",
+   "https://jwc.taru.edu.cn/info/1051/4606.htm",
+   "https://jwc.ynu.edu.cn/info/1009/4315.htm",
+   "http://kyjs.zju.edu.cn/preview/detail?newsId=10248&typeName=%E9%80%9A%E7%9F%A5%E5%85%AC%E5%91%8A"
+  ],
+  "start": "",
+  "end": "",
+  "no": 29,
+  "category": "Ⅱ类",
+  "code": "2170",
+  "sourceName": "全国大学生智能汽车竞赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生交通科技大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "no": 30,
+  "category": "Ⅱ类",
+  "code": "2180",
+  "sourceName": "全国大学生交通科技大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生工程训练综合能力竞赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://itc.cumt.edu.cn/info/1045/2072.htm",
+   "https://jwc.aufe.edu.cn/2026/0915/c10356a255695/page.htm",
+   "https://jwc.aufe.edu.cn/_t2244/2026/0915/c10356a255695/page.htm",
+   "https://zhxy.nwafu.edu.cn/bksjy/jxdt/76da3047422f42188bbf1d060f43ade3.htm",
+   "https://www.sgu.edu.cn/info/1065/112661.htm",
+   "http://jcsysx.shmtu.edu.cn/2026/0306/c12467a288281/page.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 31,
+  "category": "Ⅱ类",
+  "code": "2190",
+  "sourceName": "全国大学生工程训练综合能力竞赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生广告艺术大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://jwc.hebuet.edu.cn/info/1049/11703.htm",
+   "https://zhxy.nwsuaf.edu.cn/bksjy/jxdt/43565ff5238e4e03881a4c94701f0ecc.htm",
+   "https://yscm.yangtzeu.edu.cn/info/1197/2698.htm",
+   "https://cxcy.syist.edu.cn/article/details/id/1374.html",
+   "https://cqvtu.edu.cn/info/1421/40161.htm",
+   "https://jwc.wids.edu.cn/info/1402/7511.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 32,
+  "category": "Ⅱ类",
+  "code": "2200",
+  "sourceName": "全国大学生广告艺术大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生物流设计大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "http://www.bts.ynu.edu.cn/info/1086/2911.htm",
+   "https://jwc.gufe.edu.cn/info/1049/1566.htm",
+   "https://news.gufe.edu.cn/info/1016/18373.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 33,
+  "category": "Ⅱ类",
+  "code": "2210",
+  "sourceName": "全国大学生物流设计大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "外研社全国大学生英语系列赛-①演讲、②辩论、③写作、④阅读",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "no": 34,
+  "category": "Ⅱ类",
+  "code": "2220",
+  "sourceName": "外研社全国大学生英语系列赛-①演讲、②辩论、③写作、④阅读",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "ACM-ICPC国际大学生程序设计竞赛",
+  "aliases": [
+   "ICPC",
+   "ACM"
+  ],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://jwc.nwu.edu.cn/info/1034/11092.htm",
+   "https://sds.cuhk.edu.cn/node/2358",
+   "https://soft.zzuit.edu.cn/info/1081/2988.htm",
+   "https://jwc.shzu.edu.cn/2026/0324/c316a230013/page.htm",
+   "https://cst.hitwh.edu.cn/2026/0403/c371a211934/page.htm",
+   "https://zhxy.nwsuaf.edu.cn/bksjy/jxdt/f64527f42bde499a8eb3e85b3e4a9b38.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 35,
+  "category": "Ⅱ类",
+  "code": "2230",
+  "sourceName": "ACM-ICPC国际大学生程序设计竞赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生电子商务“创新、创意及创业”挑战赛",
+  "aliases": [
+   "三创赛",
+   "三创",
+   "电商三创",
+   "3chuang"
+  ],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://imd.ccnu.edu.cn/info/1010/27389.htm",
+   "https://cxcy.hait.edu.cn/info/1024/1425.htm",
+   "https://www.gxmzu.edu.cn/info/1381/215582.htm",
+   "https://jg.qust.edu.cn/info/1009/14184.htm",
+   "https://wenfa.dlufe.edu.cn/content/202611/38649.shtml",
+   "https://cxcyxy.jxutcm.edu.cn/info/1118/7231.htm"
+  ],
+  "site": "https://www.3chuang.net/",
+  "start": "",
+  "end": "",
+  "no": 36,
+  "category": "Ⅱ类",
+  "code": "2240",
+  "sourceName": "全国大学生电子商务“创新、创意及创业”挑战赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "InnovateFPGA全球创新大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "no": 37,
+  "category": "Ⅱ类",
+  "code": "2250",
+  "sourceName": "InnovateFPGA全球创新大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "iCAN大学生创新创业大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://www.czust.edu.cn/2026/0414/c6a172311/page.htm",
+   "https://seie.hit.edu.cn/2026/0414/c9232a389941/page.htm",
+   "https://cxcy.huat.edu.cn/info/1023/3534.htm",
+   "https://ltmc.cqmu.edu.cn/info/1123/2066.htm",
+   "https://www.ahstu.edu.cn/cxcy/info/1011/5320.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 38,
+  "category": "Ⅱ类",
+  "code": "2260",
+  "sourceName": "iCAN大学生创新创业大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生微创业行动",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "no": 39,
+  "category": "Ⅱ类",
+  "code": "2270",
+  "sourceName": "全国大学生微创业行动",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生数学建模竞赛",
+  "aliases": [
+   "数模国赛",
+   "高教社杯",
+   "CUMCM",
+   "国赛数模"
+  ],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://jwc.cueb.edu.cn/jwgg/48dd5323e2d54f2db8a7d2ffc87f06d9.htm",
+   "https://cos.njfu.edu.cn/2026/0526/c82a70004/page.htm",
+   "https://math.hlju.edu.cn/info/1009/2406.htm",
+   "https://www.cuit.edu.cn/info/1006/16569.htm",
+   "https://jwc.dufe.edu.cn/content_99407.html",
+   "https://yjsb.wzu.edu.cn/info/1032/11372.htm"
+  ],
+  "site": "https://www.mcm.edu.cn/",
+  "start": "",
+  "end": "",
+  "no": 40,
+  "category": "Ⅱ类",
+  "code": "2271",
+  "sourceName": "全国大学生数学建模竞赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生电子设计竞赛",
+  "aliases": [
+   "电赛",
+   "NUEDC"
+  ],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://www.wxc.edu.cn/2026/0526/c6a213530/page.htm",
+   "https://qsa.sztu.edu.cn/info/1049/3944.htm",
+   "https://jwc.hebuet.edu.cn/info/1049/11693.htm",
+   "https://www.git.edu.cn/dqgcxy/info/1065/7534.htm",
+   "https://jwc.xijing.edu.cn/info/1105/6044.htm",
+   "http://jwc.taru.edu.cn/info/1002/4626.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 41,
+  "category": "Ⅱ类",
+  "code": "2272",
+  "sourceName": "全国大学生电子设计竞赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "中国大学生医学技术技能大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://med.cczu.edu.cn/2026/0409/c18739a413101/page.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 42,
+  "category": "Ⅱ类",
+  "code": "2273",
+  "sourceName": "中国大学生医学技术技能大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "中国大学生工程实践与创新能力大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://itc.cumt.edu.cn/info/1045/2072.htm",
+   "http://cxcyglpt.dlutci.edu.cn/comp/front/comp/info?id=355",
+   "https://civil.bjtu.edu.cn/cms/item/23901.html",
+   "https://www.zit.edu.cn/info/1163/49304.htm",
+   "https://www.smee.uestc.edu.cn/info/1107/23377.htm",
+   "https://cxcy.sut.edu.cn/info/1098/9202.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 43,
+  "category": "Ⅱ类",
+  "code": "2274",
+  "sourceName": "中国大学生工程实践与创新能力大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "两岸新锐设计竞赛·华灿奖",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "no": 44,
+  "category": "Ⅱ类",
+  "code": "2275",
+  "sourceName": "两岸新锐设计竞赛·华灿奖",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生创新创业训练计划年会展示",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://zhjw.jnu.edu.cn/2026/0519/c7164a855651/page.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 45,
+  "category": "Ⅱ类",
+  "code": "2276",
+  "sourceName": "全国大学生创新创业训练计划年会展示",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生化工设计竞赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://zhxy.nwsuaf.edu.cn/bksjy/jxdt/44a46a81d466493dbbe837756f4d4db2.htm",
+   "http://iche.zju.edu.cn/a/sstz/1656.html",
+   "https://jwc.taru.edu.cn/info/1051/4486.htm",
+   "https://cxxy.lnist.edu.cn/info/1008/4047.htm",
+   "https://cxcy.ysu.edu.cn/info/1043/3803.htm",
+   "https://cxcy.lut.edu.cn/info/1053/1870.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 46,
+  "category": "Ⅱ类",
+  "code": "2277",
+  "sourceName": "全国大学生化工设计竞赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生机器人大赛-①RoboMaster、②RoboCon",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "no": 47,
+  "category": "Ⅱ类",
+  "code": "2278",
+  "sourceName": "全国大学生机器人大赛-①RoboMaster、②RoboCon",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生市场调查与分析大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://math.cqut.edu.cn/info/1055/4344.htm",
+   "https://jgy.xupt.edu.cn/info/1052/2036.htm",
+   "https://www.neau.edu.cn/info/1057/37990.htm",
+   "https://glxy.sut.edu.cn/info/1701/11462.htm",
+   "http://portal.nstl.gov.cn/dynamic/recordShow/20241828/212/d35b16adc31684a8f4fe19b5bef0a92e",
+   "https://st.hueb.edu.cn/info/1111/5041.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 48,
+  "category": "Ⅱ类",
+  "code": "2279",
+  "sourceName": "全国大学生市场调查与分析大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "其他中国高等教育学会发布的《全国普通高校学科竞赛排行榜目录》中全国公认的高水平学科竞赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "no": 49,
+  "category": "Ⅱ类",
+  "code": "2280",
+  "sourceName": "其他中国高等教育学会发布的《全国普通高校学科竞赛排行榜目录》中全国公认的高水平学科竞赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生先进成图技术与产品信息建模创新大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://nnfx.glut.edu.cn/jxxy/info/1049/10862.htm",
+   "http://ecei.hitsz.edu.cn/info/1014/5054.htm",
+   "https://lzjtu.edu.cn/info/1062/16353.htm",
+   "https://cxcy.hut.edu.cn/info/1037/7413.htm",
+   "https://jidian.whc.edu.cn/info/1411/13191.htm",
+   "https://cxcy.tyut.edu.cn/info/1038/5603.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 50,
+  "category": "Ⅱ类",
+  "code": "2281",
+  "sourceName": "全国大学生先进成图技术与产品信息建模创新大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国三维数字化创新设计大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://ieetc.shiep.edu.cn/40/41/c6753a278593/page.htm",
+   "https://www.gyiist.edu.cn/article.jsp?id=32220&itemId=629"
+  ],
+  "start": "",
+  "end": "",
+  "no": 51,
+  "category": "Ⅱ类",
+  "code": "2282",
+  "sourceName": "全国三维数字化创新设计大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "“西门子杯”中国智能制造挑战赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://www.cwxu.edu.cn/info/1039/20550.htm",
+   "https://jwc.cugb.edu.cn/c/2026-04-13/847704.shtml",
+   "https://curt.sues.edu.cn/97/65/c20818a300901/page.htm",
+   "https://www.qdhhc.edu.cn/mb/2/p_detail.aspx?id=62312&wsId=63",
+   "https://www.guit.edu.cn/cxcy/info/1051/1472.htm",
+   "https://sfzx.yangtzeu.edu.cn/info/1058/1715.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 52,
+  "category": "Ⅱ类",
+  "code": "2283",
+  "sourceName": "“西门子杯”中国智能制造挑战赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "中国大学生服务外包创新创业大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://ai.njts.edu.cn/2026/0317/c6000a97704/page.htm",
+   "https://scb.xauat.edu.cn/info/1010/12273.htm",
+   "https://yepeida.bupt.edu.cn/info/1001/2031.htm",
+   "https://news.gufe.edu.cn/info/1016/18131.htm",
+   "https://jwc.cugb.edu.cn/c/2026-03-03/844678.shtml",
+   "https://sise.uestc.edu.cn/info/1030/14095.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 53,
+  "category": "Ⅱ类",
+  "code": "2284",
+  "sourceName": "中国大学生服务外包创新创业大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "中国大学生计算机设计大赛",
+  "aliases": [
+   "计设",
+   "4C"
+  ],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://www.hbfs.edu.cn/gjmyx/9b/b8/c6898a367544/page.htm",
+   "https://sx.njtc.edu.cn/info/1037/73581.htm",
+   "https://jw.abtu.edu.cn/info/1131/5098.htm",
+   "https://www.ahjzu.edu.cn/jwc/2026/0319/c10831a267177/page.htm",
+   "https://design.hust.edu.cn/info/1027/1441.htm",
+   "https://jiaowu.buaa.edu.cn/info/1016/8840.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 54,
+  "category": "Ⅱ类",
+  "code": "2285",
+  "sourceName": "中国大学生计算机设计大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "中国高校计算机大赛-①大数据挑战赛、②团体程序设计天梯赛、③移动应用创新赛、④网络技术挑战赛、⑤人工智能创意赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "no": 55,
+  "category": "Ⅱ类",
+  "code": "2286",
+  "sourceName": "中国高校计算机大赛-①大数据挑战赛、②团体程序设计天梯赛、③移动应用创新赛、④网络技术挑战赛、⑤人工智能创意赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "米兰设计周--中国高校设计学科师生优秀作品展",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://xkjszx.nwafu.edu.cn/sstz/1108fa994533448b8d987299d16bf4f8.htm",
+   "https://jwc.aqnu.edu.cn/info/1711/24951.htm",
+   "https://design.hust.edu.cn/info/1019/1433.htm",
+   "https://tuanwei.sdufe.edu.cn/info/1022/47111.htm",
+   "https://www.qdhhc.edu.cn/mb/4/p_detail.aspx?wsId=63&id=60674",
+   "https://jwc.wids.edu.cn/info/1402/7611.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 56,
+  "category": "Ⅱ类",
+  "code": "2287",
+  "sourceName": "米兰设计周--中国高校设计学科师生优秀作品展",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生地质技能竞赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://es.nju.edu.cn/ac/49/c4296a830537/page.htm",
+   "https://gsee.swjtu.edu.cn/info/1061/31823.htm",
+   "https://kyxy.lntu.edu.cn/info/1492/22302.htm",
+   "https://pec.xjtu.edu.cn/info/1116/5241.htm",
+   "https://geoscience.hfut.edu.cn/info/1042/5954.htm",
+   "https://jwc.cugb.edu.cn/c/2026-05-14/850066.shtml"
+  ],
+  "start": "",
+  "end": "",
+  "no": 57,
+  "category": "Ⅱ类",
+  "code": "2288",
+  "sourceName": "全国大学生地质技能竞赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生金相技能大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://zhxy.nwsuaf.edu.cn/bksjy/jxdt/45215035541c47228a0335e125ad4073.htm",
+   "https://xiyou.edu.cn/info/2104/86001.htm",
+   "https://notice.ysu.edu.cn/info/2264/25040.htm",
+   "https://cxcy.jgsu.edu.cn/info/1044/4316.htm",
+   "https://due.xjtu.edu.cn/info/1172/9872.htm",
+   "https://smm.imust.edu.cn/info/1172/9509.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 58,
+  "category": "Ⅱ类",
+  "code": "2289",
+  "sourceName": "全国大学生金相技能大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "“CATTI杯”全国翻译大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://wy.whxy.edu.cn/info/1015/9636.htm",
+   "https://www.hnit.edu.cn/wgyxy/info/1028/7311.htm",
+   "https://www.cqut.edu.cn//info/1103/72566.htm",
+   "https://wywh.sspu.edu.cn/2026/1027/c528a173009/page.htm",
+   "https://sfs.cufe.edu.cn/info/1118/6552.htm",
+   "https://sspu.edu.cn/2026/1027/c3028a173007/page.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 59,
+  "category": "Ⅱ类",
+  "code": "2290",
+  "sourceName": "“CATTI杯”全国翻译大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生信息安全竞赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "no": 60,
+  "category": "Ⅱ类",
+  "code": "2291",
+  "sourceName": "全国大学生信息安全竞赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "中美青年创客大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://chinaus-maker.cscse.edu.cn/chinaus-maker/bmcs7/index.html",
+   "https://chinaus-maker.cscse.edu.cn/?aisiteOutPageId=657cbac89f914444bde592b9aff1232f",
+   "https://yscm.yangtzeu.edu.cn/info/1197/2693.htm",
+   "https://chinaus-maker.cscse.edu.cn/chinaus-maker/sy29/",
+   "https://cxcy.usst.edu.cn/2026/0512/c16854a361408/page.htm",
+   "https://www.dhu.edu.cn/2026/0525/c5974a426542/page.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 61,
+  "category": "Ⅱ类",
+  "code": "2292",
+  "sourceName": "中美青年创客大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "睿抗机器人开发者大赛（RAICOM）",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://ai.njts.edu.cn/2026/0528/c5988a99640/page.htm",
+   "https://cxcyxy.ntu.edu.cn/2026/0430/c10412a290318/page.htm",
+   "https://cxcy.wust.edu.cn/info/1482/12312.htm",
+   "https://cy.xju.edu.cn/Web/Home/Detail?cJbC0iRfHduHF2MrWR7FQI2Ed0zVjoJflSIjinGhgVY=.shtml",
+   "https://jsjytx.neuq.edu.cn/info/1387/8519.htm",
+   "https://site.gcc.edu.cn/jxgl/xkjs/da32291ddf3e4399a3e8fab2bb18a23c.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 62,
+  "category": "Ⅱ类",
+  "code": "2293",
+  "sourceName": "睿抗机器人开发者大赛（RAICOM）",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "“大唐杯”全国大学生新一代信息通信技术大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://jwc.yzu.edu.cn/info/1057/4462.htm",
+   "https://www.guit.edu.cn/info/1028/32882.htm",
+   "https://dzwlxy.csuft.edu.cn/info/1411/5061.htm",
+   "https://jwc.cugb.edu.cn/c/2026-01-05/842928.shtml",
+   "https://wdxy.glut.edu.cn/info/1067/2017.htm",
+   "https://www.cuit.edu.cn/info/1006/16218.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 63,
+  "category": "Ⅱ类",
+  "code": "2294",
+  "sourceName": "“大唐杯”全国大学生新一代信息通信技术大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "华为ICT大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://xkjs.xhu.edu.cn/c3/d2/c6093a246738/page.htm",
+   "https://se.xjtu.edu.cn/info/1043/4027.htm",
+   "https://tsxy.bwu.edu.cn/info/1062/4143.htm",
+   "https://cxcy.tyut.edu.cn/info/1026/8153.htm",
+   "https://xxxy.zjsru.edu.cn/info/1570/44101.htm",
+   "https://jwc.hdu.edu.cn/2026/1020/c13022a301689/page.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 64,
+  "category": "Ⅱ类",
+  "code": "2295",
+  "sourceName": "华为ICT大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生嵌入式芯片与系统设计竞赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://computer.cdu.edu.cn/info/1036/12076.htm",
+   "https://jwc.swjtu.edu.cn/vatuu/WebAction?newsId=EA44F8B24AA9CA1D&setAction=newsDetail&viewType=web",
+   "https://www.gla.uestc.edu.cn/info/1009/18040.htm",
+   "https://zdhxy.zua.edu.cn/info/1522/3999.htm",
+   "https://jw.cqupt.edu.cn/info/1012/66081.htm",
+   "https://dzxxxy.zua.edu.cn/info/1078/4594.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 65,
+  "category": "Ⅱ类",
+  "code": "2296",
+  "sourceName": "全国大学生嵌入式芯片与系统设计竞赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生生命科学竞赛（CULSC）",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://ltmc.cqmu.edu.cn/info/1123/2133.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 66,
+  "category": "Ⅱ类",
+  "code": "2297",
+  "sourceName": "全国大学生生命科学竞赛（CULSC）",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生物理实验竞赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://cpoelab.szu.edu.cn/info/1062/5986.htm",
+   "http://www.czust.edu.cn/2026/0327/c6a171578/page.htm",
+   "http://zjuphylab.zju.edu.cn/redir.php?catalog_id=19298&object_id=23790",
+   "https://zhxy.nwsuaf.edu.cn/bksjy/jxdt/06319b5499aa4b6884bdac8d03a46f76.htm",
+   "https://ele.cdu.edu.cn/info/1062/10818.htm",
+   "https://cet.hzau.edu.cn/info/1008/11345.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 67,
+  "category": "Ⅱ类",
+  "code": "2298",
+  "sourceName": "全国大学生物理实验竞赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国高校BIM毕业设计创新大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://xkjszx.nwafu.edu.cn/sstz/f904d5ae368448ad931d6c93463d650f.htm",
+   "https://jgxy.hueb.edu.cn/info/1075/6365.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 68,
+  "category": "Ⅱ类",
+  "code": "2299",
+  "sourceName": "全国高校BIM毕业设计创新大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生艺术展演",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "start": "",
+  "end": "",
+  "no": 69,
+  "category": "Ⅱ类",
+  "code": "2300",
+  "sourceName": "全国大学生艺术展演",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国高校商业精英挑战赛-①品牌策划竞赛、②会展专业创新创业实践竞赛、③国际贸易竞赛、④创新创业竞赛、⑤会计与商业管理案例竞赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "no": 70,
+  "category": "Ⅱ类",
+  "code": "2301",
+  "sourceName": "全国高校商业精英挑战赛-①品牌策划竞赛、②会展专业创新创业实践竞赛、③国际贸易竞赛、④创新创业竞赛、⑤会计与商业管理案例竞赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "“学创杯”全国大学生创业综合模拟大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://kjxy.nfu.edu.cn/info/1049/21233.htm",
+   "https://cxcy.nuc.edu.cn/info/1040/6892.htm",
+   "https://jwc.hutb.edu.cn/tzgg/content_89990",
+   "http://cxcyglpt.dlutci.edu.cn/comp/front/comp/info?id=268",
+   "https://zhxy.nwsuaf.edu.cn/bksjy/jxdt/4d475b90511d4f94b5ff39ab499944f5.htm",
+   "https://xfjy.chd.edu.cn/info/1019/18302.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 71,
+  "category": "Ⅱ类",
+  "code": "2302",
+  "sourceName": "“学创杯”全国大学生创业综合模拟大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "中国高校智能机器人创意大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://xiyou.edu.cn/info/2104/86083.htm",
+   "https://dzwlxy.csuft.edu.cn/info/1411/5101.htm",
+   "https://cxcy.lut.edu.cn/info/1053/1852.htm",
+   "https://cxcy.lzxk.edu.cn/info/1091/1840.htm",
+   "https://jdxy.gench.edu.cn/_t60/2026/0410/c12849a179698/page.htm",
+   "https://yepeida.bupt.edu.cn/info/1001/2029.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 72,
+  "category": "Ⅱ类",
+  "code": "2303",
+  "sourceName": "中国高校智能机器人创意大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "中国好创意暨全国数字艺术设计大赛",
+  "aliases": [],
+  "past": false,
+  "months": {
+   "2026": {
+    "month": 12,
+    "kind": "报名",
+    "url": "https://cdec.org.cn/articleDetail/2573"
+   }
+  },
+  "sources": [
+   "https://am.whxy.edu.cn/info/1033/8832.htm",
+   "https://www.qdhhc.edu.cn/mb/2/p_detail.aspx?wsId=63&id=63064",
+   "https://jwc.aqnu.edu.cn/info/1711/25971.htm",
+   "https://pec.xjtu.edu.cn/info/1116/5463.htm",
+   "https://cdec.org.cn/articleDetail/2573",
+   "https://jwc.hebuet.edu.cn/info/1049/12733.htm"
+  ],
+  "start": "2026-12-28 09:00",
+  "end": "",
+  "host": "",
+  "eligibility": "",
+  "intro": "",
+  "edition": "第21届",
+  "year": "2026",
+  "no": 73,
+  "category": "Ⅱ类",
+  "code": "2304",
+  "sourceName": "中国好创意暨全国数字艺术设计大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "中国机器人及人工智能大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://jwc.huznu.edu.cn/2026/0420/c3160a249487/page.htm",
+   "https://site.gcc.edu.cn/jxgl/xkjs/b60c3f459e3447699e771294e057a6dd.htm",
+   "https://cxcy.wust.edu.cn/info/1482/12332.htm",
+   "https://cxcyxy.ntu.edu.cn/2026/0430/c10412a290319/page.htm",
+   "https://zhxy.nwafu.edu.cn/bksjy/jxdt/b3bec85d6b3f4d7f9d76b2a01be5d8f0.htm",
+   "https://chuangye.qut.edu.cn/info/1077/4228.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 74,
+  "category": "Ⅱ类",
+  "code": "2305",
+  "sourceName": "中国机器人及人工智能大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "“21世纪杯”全国英语演讲比赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://www.zut.edu.cn/info/1043/57403.htm",
+   "https://campus.zzuli.edu.cn/_t961/2026/0330/c13520a348071/page.htm",
+   "https://wyxy.xzit.edu.cn/_t145/20/92/c855a204946/page.htm",
+   "https://www.qdhhc.edu.cn/mb/1/p_detail.aspx?id=61906&wsId=63",
+   "https://wyx.gzhs.edu.cn/info/1111/3485.htm",
+   "https://jwc.hfit.edu.cn/2026/0424/c347a2608/page.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 75,
+  "category": "Ⅱ类",
+  "code": "2306",
+  "sourceName": "“21世纪杯”全国英语演讲比赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "“工行杯”全国大学生金融科技创新大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://qihang.hrbeu.edu.cn/2026/0704/c3223a350559/page.htm",
+   "https://www.humc.edu.cn/2026/06-24/460007.html",
+   "https://www.hsu.edu.cn/4a/8e/c3718a215694/page.htm",
+   "https://jrxy.fjbu.edu.cn/info/1042/20401.htm",
+   "https://gdc.stu.edu.cn/Announcement/Content/971",
+   "https://sem.ysu.edu.cn/info/1068/9480.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 76,
+  "category": "Ⅱ类",
+  "code": "2307",
+  "sourceName": "“工行杯”全国大学生金融科技创新大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "中华经典诵写讲大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://www.sxit.edu.cn/jnjdygcxlzx/info/1056/2558.htm",
+   "https://rwshkx.lidapoly.edu.cn/ggtz/webinfo/2026/06/1783017112925828.htm",
+   "https://wtl.sz.gov.cn/xxgk/qt/tzgg/content/post_12853124.html",
+   "https://jwc.hunnu.edu.cn/info/1093/10930.htm",
+   "https://notice.ysu.edu.cn/info/2264/25544.htm",
+   "https://jyt.henan.gov.cn/2026/06-09/3363881.html"
+  ],
+  "start": "",
+  "end": "",
+  "no": 77,
+  "category": "Ⅱ类",
+  "code": "2308",
+  "sourceName": "中华经典诵写讲大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "“外教社杯”全国高校学生跨文化能力大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://www.xjsmc.edu.cn/yywhb/info/1078/1697.htm",
+   "https://cxw.xmu.edu.cn/cms/0qRRjDIv4uaDz4FcwMRk00/7aHi1tuAam3nzkxhtcqDB2",
+   "http://jwc.bjwlxy.edu.cn/info/1031/4349.htm",
+   "https://wgyxy.tsu.edu.cn/2026/0911/c3610a139814/page.htm",
+   "https://jwc.nwnu.edu.cn/2026/0416/c1183a273947/page.htm",
+   "https://jwch.sdsmu.edu.cn/2026/0826/c2593a179855/page.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 78,
+  "category": "Ⅱ类",
+  "code": "2309",
+  "sourceName": "“外教社杯”全国高校学生跨文化能力大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "未来设计师·全国高校数字艺术设计大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://jjx.dlufe.edu.cn/content/20264/35828.shtml",
+   "https://dj.wjut.edu.cn/xybx/yi-shu-she-ji/news/pageinfo28616.html",
+   "https://www.sues.edu.cn/_t528/7e/27/c17466a294439/page.psp",
+   "https://ysxy.hbue.edu.cn/a5/aa/c11059a370090/page.htm",
+   "https://www.qdhhc.edu.cn/mb/2/p_detail.aspx?wsId=63&id=62361",
+   "https://jwc.xijing.edu.cn/info/1105/6037.htm"
+  ],
+  "start": "2026-03-30 00:00",
+  "end": "2026-06-20 00:00",
+  "no": 79,
+  "category": "Ⅱ类",
+  "code": "2310",
+  "sourceName": "未来设计师·全国高校数字艺术设计大赛",
+  "ragBuilt": "2026-12-26",
+  "host": "未来设计师全国高校数字艺术设计大赛组委会、民政部直管智惠乡村志愿服务中心",
+  "edition": "第14届",
+  "year": "2026",
+  "eligibility": "普通高校在读大学生及教师，设大学生组和教师组",
+  "intro": "未来设计师·全国高校数字艺术设计大赛（NCDA）始于2012年，每年举办一届，已连续举办13届，竞赛入选《全国普通高校学科竞赛排行榜》，获得多家教育厅认定及“学习强国”学习平台支持，并对接联合国机构举办的国际赛。大赛以立德树人为根本，为高校搭建创新实践教学平台，提升大学生设计创新与实践能力。竞赛设立非命题、产教融合/创新创业、公益及挑战赛道，分校级赛、省级赛、全国赛三级。"
+ },
+ {
+  "name": "百度之星·程序设计大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://dns2.sdxiehe.edu.cn/news/view.php?id=148646",
+   "https://site.gcc.edu.cn/jxgl/xkjs/f1753a9e019d497f9684a797054b13ac.htm",
+   "https://xkjszx.nwafu.edu.cn/sstz/d6ee4d81393a4ef1a7d49ce5b2be3be7.htm",
+   "https://www.cuit.edu.cn/info/1006/16824.htm",
+   "https://md.wzbc.edu.cn/Art/Art_930/Art_930_139636.aspx",
+   "https://www.guit.edu.cn/cxcy/info/1051/1672.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 80,
+  "category": "Ⅱ类",
+  "code": "2311",
+  "sourceName": "百度之星·程序设计大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生工业设计大赛",
+  "aliases": [],
+  "past": false,
+  "months": {
+   "2026": {
+    "month": 5,
+    "kind": "报名",
+    "url": "https://guocai.org.cn/news/225.html"
+   }
+  },
+  "sources": [
+   "https://www.guit.edu.cn/cysj/info/1002/6850.htm",
+   "https://www.cafuc.edu.cn/jwcx/info/1021/1774.htm",
+   "https://guocai.org.cn/news/225.html",
+   "https://www.sxit.edu.cn/jnjdygcxlzx/info/1056/2556.htm",
+   "https://yscm.yangtzeu.edu.cn/info/1197/2678.htm"
+  ],
+  "start": "2026-05-26",
+  "end": "2026-06-30",
+  "host": "教育部高等教育司、广东省教育厅指导,全国工业设计一流专业建设协同创新平台、广东省本科高校工业设计专业教学指导委员会",
+  "eligibility": "",
+  "intro": "",
+  "edition": "第八届",
+  "year": "2026",
+  "no": 81,
+  "category": "Ⅱ类",
+  "code": "2312",
+  "sourceName": "全国大学生工业设计大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生水利创新设计大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "http://cxcy.juwp.edu.cn/info/1122/5157.htm",
+   "https://cxcy.juwp.edu.cn/info/1122/5157.htm",
+   "https://slsd.sicau.edu.cn/info/1053/15305.htm",
+   "https://kjxy.ctgu.edu.cn/info/1178/146541.htm",
+   "https://jwc.scu.edu.cn/info/1069/10949.htm",
+   "https://tmgc.lzxk.edu.cn/info/1184/3037.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 82,
+  "category": "Ⅱ类",
+  "code": "2313",
+  "sourceName": "全国大学生水利创新设计大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生化工实验大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "http://www.eccce.ynu.edu.cn/info/1010/1189.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 83,
+  "category": "Ⅱ类",
+  "code": "2314",
+  "sourceName": "全国大学生化工实验大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生化学实验创新设计大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://chem.dlut.edu.cn/info/1029/13790.htm",
+   "https://chemlab.whu.edu.cn/info/1029/10262.htm",
+   "https://hyxy.dlut.edu.cn/info/1981/33962.htm",
+   "http://www.eccce.ynu.edu.cn/info/1010/1195.htm",
+   "https://slise.btbu.edu.cn/sytzgg/eb681a98d9494f56a1df52a1e12dcba8.htm",
+   "https://cxcy.ysu.edu.cn/info/1043/4217.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 84,
+  "category": "Ⅱ类",
+  "code": "2315",
+  "sourceName": "全国大学生化学实验创新设计大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生计算机系统能力大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://qkl.cuit.edu.cn/info/1013/2850.htm",
+   "https://www.sjzc.edu.cn/wlxxjsxy/columns/e89a55df-467d-428b-bc0f-a6f48f5b4014/202611/05/d88d4964-036d-4efb-b929-ed26d2bbf730.html",
+   "https://www.cs.xjtu.edu.cn//info/1233/3819.htm",
+   "https://info.sandau.edu.cn/53/5c/c3671a86876/page.htm",
+   "https://www.hnit.edu.cn/jsjxy/info/1003/7400.htm",
+   "https://ci.tongji.edu.cn/c3/b4/c30674a377780/page.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 85,
+  "category": "Ⅱ类",
+  "code": "2316",
+  "sourceName": "全国大学生计算机系统能力大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生花园设计建造竞赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://www.hnit.edu.cn/cxcyxy/info/1111/5642.htm",
+   "https://landscape-caup.tongji.edu.cn/c8/f4/c10586a379124/page.htm",
+   "https://zhxy.nwsuaf.edu.cn/bksjy/jxdt/5ca459f4bf804fcf8e29a2ae878bb852.htm",
+   "https://jwc.taru.edu.cn/info/1051/4743.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 86,
+  "category": "Ⅱ类",
+  "code": "2317",
+  "sourceName": "全国大学生花园设计建造竞赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生物联网设计竞赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "no": 87,
+  "category": "Ⅱ类",
+  "code": "2318",
+  "sourceName": "全国大学生物联网设计竞赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生信息安全与对抗技术竞赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "no": 88,
+  "category": "Ⅱ类",
+  "code": "2319",
+  "sourceName": "全国大学生信息安全与对抗技术竞赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生美术作品展",
+  "aliases": [
+   "展区"
+  ],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://yscm.yangtzeu.edu.cn/info/1197/2694.htm",
+   "https://www.caanet.org.cn/articles/news-10170",
+   "https://museum.jcu.edu.cn/info/1044/1561.htm",
+   "https://ydarts.ybu.edu.cn/info/1041/2316.htm",
+   "https://www.zzafa.edu.cn/jxky/xsyj/kydt/2026/0508/2052639991552675840.shtml"
+  ],
+  "start": "",
+  "end": "",
+  "host": "",
+  "eligibility": "",
+  "intro": "",
+  "edition": "第三届",
+  "year": "2026",
+  "no": 89,
+  "category": "Ⅱ类",
+  "code": "2320",
+  "sourceName": "全国大学生美术作品展",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生测绘学科创新创业智能大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://cxcy.tyut.edu.cn/info/1026/7343.htm",
+   "https://tmgc.lzxk.edu.cn/info/1184/3115.htm",
+   "http://scea.fit.edu.cn/M/html/0418564916.html",
+   "https://dqy.cwxu.edu.cn/info/1168/3687.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 90,
+  "category": "Ⅱ类",
+  "code": "2321",
+  "sourceName": "全国大学生测绘学科创新创业智能大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生统计建模大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://math.hlju.edu.cn/info/1009/2266.htm",
+   "https://shuxue.xcu.edu.cn/info/1087/12056.htm",
+   "https://maths.hust.edu.cn/info/1279/12281.htm",
+   "https://ss.hitwh.edu.cn/2026/0407/c593a211983/page.htm",
+   "https://www.cuit.edu.cn/info/1006/16212.htm",
+   "https://jwcnew.sgmtu.edu.cn/info/2113/5533.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 91,
+  "category": "Ⅱ类",
+  "code": "2322",
+  "sourceName": "全国大学生统计建模大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生能源经济学术创意大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "no": 92,
+  "category": "Ⅱ类",
+  "code": "2323",
+  "sourceName": "全国大学生能源经济学术创意大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生基础医学创新研究暨实验设计论坛（大赛）",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "no": 93,
+  "category": "Ⅱ类",
+  "code": "2324",
+  "sourceName": "全国大学生基础医学创新研究暨实验设计论坛（大赛）",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生数字媒体科技作品及创意竞赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://jsjx.tit.edu.cn/info/1122/5040.htm",
+   "https://cxcy.huat.edu.cn/info/1023/3700.htm",
+   "https://jw.cqupt.edu.cn/info/1012/69181.htm",
+   "https://sfzx.yangtzeu.edu.cn/info/1058/1951.htm",
+   "https://cxcy.tyut.edu.cn/info/1026/8173.htm"
+  ],
+  "start": "",
+  "end": "2026-10-23 23:59",
+  "no": 94,
+  "category": "Ⅱ类",
+  "code": "2325",
+  "sourceName": "全国大学生数字媒体科技作品及创意竞赛",
+  "ragBuilt": "2026-12-26",
+  "host": "全国大学生数字媒体科技作品及创意竞赛组委会",
+  "edition": "第十四届",
+  "year": "2026",
+  "eligibility": "普通高等学校全日制在校学生，包括研究生、本科生及高职高专学生，参赛专业不受限制；已在国内院校完成正式注册的来华留学生、港澳台地区高校学生及境外高校学生可报名国际赛道；毕业未满五年的大学生创业团队仅可报名经赛事组织方批准并在参赛指南中明确开放的指定命题。团队报名，每队学生不超过5人，可设1-2名指导教师。",
+  "intro": "全国大学生数字媒体科技作品及创意竞赛是面向全国高校在校学生举办的数字媒体科技与创意实践类赛事，2023年正式纳入《全国普通高校大学生竞赛分析报告》竞赛目录。本届竞赛围绕人工智能、数字媒体技术、虚拟现实、游戏创意、数据可视化、智能产品、数字艺术、移动应用、数字文化传播等方向，开展作品征集、评审展示、交流推广等活动，设指定命题与自主选题，实行校级初赛、赛区选拔赛、全国总决赛三级赛制。"
+ },
+ {
+  "name": "全国企业竞争模拟大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://sxy.hnwu.edu.cn/2026_03/12_15/content-79031.html",
+   "https://cxcyxy.cdu.edu.cn/info/1019/4201.htm",
+   "https://gqt.jnxy.edu.cn/info/1059/2700.htm",
+   "https://notice.ysu.edu.cn/info/2264/24879.htm",
+   "https://jwc.cugb.edu.cn/c/2026-03-04/844764.shtml",
+   "https://bs.ucass.edu.cn/info/1346/4951.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 95,
+  "category": "Ⅱ类",
+  "code": "2326",
+  "sourceName": "全国企业竞争模拟大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国高等院校数智化企业经营沙盘大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://pec.xjtu.edu.cn/info/1117/5343.htm",
+   "https://cs.hrbust.edu.cn/jw/2026/0519/c3032a104828/page.htm",
+   "https://www.qdhhc.edu.cn/mb/2/p_detail.aspx?wsId=63&id=62494",
+   "https://cuc.fjnu.edu.cn/cxcy/2026/0511/c989a43026/page.htm",
+   "https://cxcyxy.sylu.edu.cn/info/1089/3168.htm",
+   "https://jgy.taru.edu.cn/info/1125/7005.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 96,
+  "category": "Ⅱ类",
+  "code": "2327",
+  "sourceName": "全国高等院校数智化企业经营沙盘大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国数字建筑创新应用大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://dmp.jzci.edu.cn/info/1281/7764.htm",
+   "https://cxxy.lnist.edu.cn/info/1008/4121.htm",
+   "https://cxcy.sut.edu.cn/info/1098/8162.htm",
+   "https://jwc.hebuet.edu.cn/info/1049/11473.htm",
+   "https://www.qdhhc.edu.cn/mb/2/p_detail.aspx?wsId=63&id=61973",
+   "https://cxcyxy.cdu.edu.cn/info/1019/4240.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 97,
+  "category": "Ⅱ类",
+  "code": "2328",
+  "sourceName": "全国数字建筑创新应用大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全球校园人工智能算法精英大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://www.qdhhc.edu.cn/mb/4/p_detail.aspx?wsId=63&id=64673",
+   "https://se.xjtu.edu.cn/info/1102/3837.htm",
+   "http://www.czust.edu.cn/2026/0514/c6a173820/page.htm",
+   "https://www.guit.edu.cn/cxcy/info/1051/1707.htm",
+   "https://jsjytx.neuq.edu.cn/info/1387/9028.htm",
+   "https://yepeida.bupt.edu.cn/info/1001/2106.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 98,
+  "category": "Ⅱ类",
+  "code": "2329",
+  "sourceName": "全球校园人工智能算法精英大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国案例管理精英赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "no": 99,
+  "category": "Ⅱ类",
+  "code": "2330",
+  "sourceName": "全国案例管理精英赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "国际大学生智能农业装备创新大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://due.xjtu.edu.cn/info/1172/10541.htm",
+   "https://www.qdhhc.edu.cn/mb/4/p_detail.aspx?id=66539&wsId=63",
+   "https://uiaec.ujs.edu.cn/news_show.php?id=234",
+   "https://cxcy.huat.edu.cn/info/1023/3692.htm",
+   "https://www.guit.edu.cn/cxcy/info/1051/1685.htm",
+   "https://slst.xjtu.edu.cn/info/1099/10402.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 100,
+  "category": "Ⅱ类",
+  "code": "2331",
+  "sourceName": "国际大学生智能农业装备创新大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "“科云杯”全国大学生财会职业能力大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://www.hbfs.edu.cn/kjx/b9/99/c6594a375193/page.htm",
+   "https://cxxy.lnist.edu.cn/info/1008/4093.htm",
+   "https://jwc.cugb.edu.cn/c/2026-09-16/857450.shtml",
+   "https://aao.cdut.edu.cn/info/1442/7121.htm",
+   "https://hjzy.snsy.edu.cn/info/2089/5527.htm",
+   "https://ies.dufe.edu.cn/content_100930.html"
+  ],
+  "start": "",
+  "end": "",
+  "no": 101,
+  "category": "Ⅱ类",
+  "code": "2332",
+  "sourceName": "“科云杯”全国大学生财会职业能力大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "中国MPAcc学生案例大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "no": 102,
+  "category": "Ⅱ类",
+  "code": "2340",
+  "sourceName": "中国MPAcc学生案例大赛",
+  "ragBuilt": "2026-12-26",
+  "host": "MPAcc学生案例大赛组委会",
+  "start": "2026-03-18 09:00",
+  "end": "2026-03-24 11:00",
+  "edition": "第十二届",
+  "year": "2026",
+  "eligibility": "各培养单位MPAcc学员及MPAcc校友可自由组队参赛；本科生（不限专业）可参加初赛第一阶段的比赛。",
+  "intro": "2026年（第十二届）MPAcc学生案例大赛由全国会计专业学位研究生教育指导委员会指导，MPAcc学生案例大赛组委会主办，上海国家会计学院承办，是会计专业学位研究生教育领域的全国性公益性赛事。大赛通过组织学生亲历企业实践、模拟管理决策、比拼解决方案，培养并提升学生发现、分析、解决企业实际问题的能力，分为报名、初赛第一阶段（2026-03-25至2026-04-24）、初赛第二阶段（2026-04-"
+ },
+ {
+  "name": "全国金融硕士教学案例大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://nbubs.nbu.edu.cn/info/2157/262050.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 103,
+  "category": "Ⅱ类",
+  "code": "2350",
+  "sourceName": "全国金融硕士教学案例大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "“讲好中国故事”创意传播大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "no": 104,
+  "category": "Ⅱ类",
+  "code": "2360",
+  "sourceName": "“讲好中国故事”创意传播大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "PhilipC.Jessup国际法模拟法庭辩论赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "no": 105,
+  "category": "Ⅱ类",
+  "code": "2370",
+  "sourceName": "PhilipC.Jessup国际法模拟法庭辩论赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "中新金融科技节数据建模挑战赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "no": 106,
+  "category": "Ⅱ类",
+  "code": "2380",
+  "sourceName": "中新金融科技节数据建模挑战赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "国际基因工程机器大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "start": "",
+  "end": "",
+  "no": 107,
+  "category": "Ⅱ类",
+  "code": "2390",
+  "sourceName": "国际基因工程机器大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "中国大学生方程式赛车大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "no": 108,
+  "category": "Ⅱ类",
+  "code": "2400",
+  "sourceName": "中国大学生方程式赛车大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国高校学生课外“核+X”创意大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://sns.sinap.ac.cn/website/html/ggtz/content/2039974505768488961_index.html",
+   "https://cxcyxy.njit.edu.cn/info/1017/2780.htm",
+   "https://www2.ncwu.edu.cn/nydl/info/1040/2528.htm",
+   "https://sci.upc.edu.cn/2026/0402/c6838a486831/page.htm",
+   "https://zs.ctgu.edu.cn/info/1801/1891.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 109,
+  "category": "Ⅱ类",
+  "code": "2410",
+  "sourceName": "全国高校学生课外“核+X”创意大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生冶金科技竞赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://smse.csu.edu.cn/info/1011/6766.htm",
+   "https://yn.wust.edu.cn/info/1321/7571.htm",
+   "https://cxcy.huat.edu.cn/info/1023/3573.htm",
+   "https://cailiao.hebeu.edu.cn/info/1013/42721.htm",
+   "https://scb.xauat.edu.cn/info/1010/13513.htm",
+   "https://cxcy.lut.edu.cn/info/1053/1919.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 110,
+  "category": "Ⅱ类",
+  "code": "2420",
+  "sourceName": "全国大学生冶金科技竞赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "中国大学生机械工程创新创意大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://jxgc.xaau.edu.cn/info/1055/3496.htm",
+   "https://jidian.whc.edu.cn/info/1411/13081.htm",
+   "https://come.tju.edu.cn/info/1012/14313.htm",
+   "https://cxcygl.bhu.edu.cn/comp/front/comp/info?id=2122",
+   "https://spysw.hfut.edu.cn/info/1093/5193.htm",
+   "https://www.qdhhc.edu.cn/mb/1/p_detail.aspx?wsId=63&id=62139"
+  ],
+  "start": "",
+  "end": "",
+  "no": 111,
+  "category": "Ⅱ类",
+  "code": "2430",
+  "sourceName": "中国大学生机械工程创新创意大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国周培源大学生力学竞赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://zyysc.aiit.edu.cn/information.html?INFORID=1608&INFORTYPE=ZX&index=8",
+   "https://www.cupk.edu.cn/jdxy/c/2026-10-02/538970.shtml",
+   "https://jjxy.hblgxy.edu.cn/info/1027/2676.htm",
+   "https://tmxy.ycit.edu.cn/info/1119/28435.htm",
+   "https://www.ccit.edu.cn/info/1008/11044.htm",
+   "https://www.qzc.edu.cn/2026/0622/c1216a83927/page.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 112,
+  "category": "Ⅱ类",
+  "code": "2440",
+  "sourceName": "全国周培源大学生力学竞赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "UIA-霍普杯国际大学生建筑设计竞赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "start": "",
+  "end": "",
+  "no": 113,
+  "category": "Ⅱ类",
+  "code": "2450",
+  "sourceName": "UIA-霍普杯国际大学生建筑设计竞赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "中国风景园林学会大学生风景园林竞赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "no": 114,
+  "category": "Ⅱ类",
+  "code": "2460",
+  "sourceName": "中国风景园林学会大学生风景园林竞赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "高等院校大学生乡村规划实践及学术交流活动",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "no": 115,
+  "category": "Ⅱ类",
+  "code": "2470",
+  "sourceName": "高等院校大学生乡村规划实践及学术交流活动",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国高校学生钢结构创新竞赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "no": 116,
+  "category": "Ⅱ类",
+  "code": "2480",
+  "sourceName": "全国高校学生钢结构创新竞赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生岩土工程竞赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "no": 117,
+  "category": "Ⅱ类",
+  "code": "2490",
+  "sourceName": "全国大学生岩土工程竞赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生智能建造与管理创新竞赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "no": 118,
+  "category": "Ⅱ类",
+  "code": "2500",
+  "sourceName": "全国大学生智能建造与管理创新竞赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生光电设计竞赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://dzxxxy.zua.edu.cn/info/1078/4723.htm",
+   "https://sczx.zua.edu.cn/info/1089/4287.htm",
+   "http://kyjs.zju.edu.cn/preview/detail?newsId=10249&typeName=%E9%87%8D%E7%82%B9%E6%8F%90%E7%A4%BA",
+   "https://psat.yangtzeu.edu.cn/info/1026/1579.htm",
+   "https://spoe.hainanu.edu.cn/info/1023/31391.htm",
+   "https://wdy.nuist.edu.cn/2026/0413/c2983a296973/page.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 119,
+  "category": "Ⅱ类",
+  "code": "2510",
+  "sourceName": "全国大学生光电设计竞赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "中国传感器创新创业大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "no": 120,
+  "category": "Ⅱ类",
+  "code": "2520",
+  "sourceName": "中国传感器创新创业大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生集成电路创新创业大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [],
+  "no": 121,
+  "category": "Ⅱ类",
+  "code": "2530",
+  "sourceName": "全国大学生集成电路创新创业大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "蓝桥杯全国软件和信息技术专业人才大赛",
+  "aliases": [
+   "蓝桥",
+   "蓝桥杯"
+  ],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://jdxy.sicau.edu.cn/info/1702/45301.htm",
+   "https://iec.cnu.edu.cn/ggml/tzgg1/dc9a191440584bc58a66a77a2964e658.htm",
+   "https://cxcy.dlou.edu.cn/2026/1116/c5769a210483/page.htm",
+   "https://www.hnit.edu.cn/jsjxy/info/1180/8017.htm",
+   "https://www.hnit.edu.cn/cxcyxy/info/1111/5861.htm",
+   "https://csw.jlu.edu.cn/info/1009/8651.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 122,
+  "category": "Ⅱ类",
+  "code": "2540",
+  "sourceName": "蓝桥杯全国软件和信息技术专业人才大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "中国机器人大赛暨RoboCup机器人世界杯中国赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://rcccaa.drct-caa.org.cn/article_info.php?id=125",
+   "http://www.czust.edu.cn/2026/0313/c6a170843/page.htm",
+   "https://cy.xju.edu.cn/Web/Home/Detail?cJbC0iRfHduHF2MrWR7FQN8rL_n4h2GGat8Jj7S0Sl8=.shtml",
+   "https://cxcyxy.jxust.edu.cn/info/1077/4391.htm",
+   "https://jidian.whc.edu.cn/info/1411/13241.htm",
+   "https://zhxy.nwafu.edu.cn/bksjy/jxdt/901b8188b59a43059a9659e9caf74793.htm"
+  ],
+  "start": "",
+  "end": "",
+  "host": "",
+  "eligibility": "",
+  "intro": "",
+  "edition": "",
+  "no": 123,
+  "category": "Ⅱ类",
+  "code": "2550",
+  "sourceName": "中国机器人大赛暨RoboCup机器人世界杯中国赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "“中国软件杯”大学生软件设计大赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://drise.dlut.edu.cn/info/1239/25234.htm",
+   "https://rjxy.lntu.edu.cn/info/1118/8478.htm",
+   "https://jwc.swjtu.edu.cn/vatuu/WebAction?newsId=7B02FB387DCB9620&setAction=newsDetail&viewType=web",
+   "https://sise.uestc.edu.cn/info/1030/14225.htm",
+   "https://cxcy.jgsu.edu.cn/info/1036/4636.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 124,
+  "category": "Ⅱ类",
+  "code": "2560",
+  "sourceName": "“中国软件杯”大学生软件设计大赛",
+  "ragBuilt": "2026-12-26"
+ },
+ {
+  "name": "全国大学生生物医学工程创新设计竞赛",
+  "aliases": [],
+  "past": false,
+  "months": {},
+  "sources": [
+   "https://www.cmu.edu.cn/cxcybgs/info/1093/1218.htm",
+   "https://slst.xjtu.edu.cn/info/1095/10082.htm",
+   "https://cxcy.njupt.edu.cn/2026/0319/c11336a298051/page.htm"
+  ],
+  "start": "",
+  "end": "",
+  "no": 125,
+  "category": "Ⅱ类",
+  "code": "2570",
+  "sourceName": "全国大学生生物医学工程创新设计竞赛",
+  "ragBuilt": "2026-12-26"
+ }
+]
