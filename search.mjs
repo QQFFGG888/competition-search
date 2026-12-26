@@ -21,6 +21,8 @@ function stamp(y,m,d,h,min){
  return date.toISOString().slice(0,10)+(h?' '+pad(Number(h)%24)+':'+pad(min||0):'')
 }
 const dateRE=/(?:(20\d\d)[年./-])?(\d{1,2})[月./-](\d{1,2})日?(?:[（(]周.[）)])?(?:(\d{1,2})[:时](\d{1,2})?分?)?/g
+const fuzzyRE=/(?:(20\d\d)[年./-])?(\d{1,2})月(上旬|中旬|下旬|初|底|末)?/
+const dayOf=part=>({上旬:1,初:1,中旬:11,下旬:21,底:21,末:21})[part]||1
 export function windowOf(content,year){
  const s=content.normalize('NFKC').replace(/[\s\u200b]/g,'')
  const windows=[]
@@ -28,19 +30,29 @@ export function windowOf(content,year){
   if(/校内|学校|院校|高校/.test(hit[0])||/校赛|校内|校级|学校|院校|高校|省赛|校选/.test(s.slice(Math.max(0,hit.index-12),hit.index)))continue
   const piece=s.slice(hit.index,hit.index+85).split(/[。；;]|作品提交|决赛时间|比赛时间|初赛时间|缴费时间|学校报名|校内报名|公示时间/)[0]
   const dates=[...piece.matchAll(dateRE)]
-  if(!dates.length)continue
-  const [a,b]=dates
-  const ay=Number(a[1]||year)
-  if(!ay)continue
-  const first=stamp(ay,+a[2],+a[3],a[4],a[5])
-  if(!first)continue
   const quality=/参赛队|参赛团队|选手|学生/.test(hit[0])?3:1
-  if(b&&/(?:至|到|[-—~]|截止|结束)/.test(piece.slice(a.index+a[0].length,b.index))){
-   const by=Number(b[1]||ay+Number(+b[2]<+a[2]))
-   const end=stamp(by,+b[2],+b[3],b[4],b[5])
-   if(end>=first&&by<=ay+1)windows.push({start:first,end,quality:quality+4})
-  }else if(/截止|截至|延长至|延期至|前完成/.test(piece))windows.push({end:first,quality})
-  else if(/开启|开始|开通|启动|开放/.test(piece))windows.push({start:first,quality})
+  if(dates.length){
+   const [a,b]=dates
+   const ay=Number(a[1]||year)
+   if(!ay)continue
+   const first=stamp(ay,+a[2],+a[3],a[4],a[5])
+   if(!first)continue
+   if(b&&/(?:至|到|[-—~]|截止|结束)/.test(piece.slice(a.index+a[0].length,b.index))){
+    const by=Number(b[1]||ay+Number(+b[2]<+a[2]))
+    const end=stamp(by,+b[2],+b[3],b[4],b[5])
+    if(end>=first&&by<=ay+1)windows.push({start:first,end,quality:quality+4})
+   }else if(/截止|截至|延长至|延期至|前完成/.test(piece))windows.push({end:first,quality})
+   else if(/开启|开始|开通|启动|开放/.test(piece))windows.push({start:first,quality})
+   continue
+  }
+  const f=piece.match(fuzzyRE)
+  if(f&&+f[2]>=1&&+f[2]<=12){
+   const fy=Number(f[1]||year),d=stamp(fy,+f[2],dayOf(f[3]),'','')
+   if(d){
+    if(/截止|截至|前完成|结束/.test(piece))windows.push({end:d,quality:1})
+    else if(/开启|开始|开通|启动|开放|报名/.test(piece))windows.push({start:d,quality:1})
+   }
+  }
  }
  return windows.sort((a,b)=>b.quality-a.quality)[0]||{}
 }
@@ -70,9 +82,9 @@ export function summarize(name,pages,year){
   const official=home&&url.hostname===home.split('/')[0]
   const university=/\.(edu|gov|ac)\.cn$/i.test(url.hostname)
   const wx=url.hostname==='mp.weixin.qq.com'
-  const campus=/校内|校级|校赛|本校|我校|校选|选拔赛|院内|院级|本院|校区|预报名|各学院|各院系|报名群|学校实际/.test(title+body)
-  const national=/全国组委会|全国统一报名|参赛队报名注册|全国报名系统|全国竞赛组委会/.test(body)
-  const evidence=official||(!campus&&((university&&national)||/\.org\.cn$/.test(url.hostname)))
+  const campus=/校内选拔|校级选拔|校赛|本校|我校|校选|选拔赛|院内|院级|本院|校区|预报名|各学院|各院系|报名群|学校实际/.test(title)
+  const national=/全国组委会|全国统一报名|参赛队报名注册|全国报名系统|全国竞赛组委会|报名通知|参赛通知|参赛邀请|启动报名/.test(title+' '+body)
+  const evidence=official||(!campus&&((university&&national)||/\.org\.cn$/.test(url.hostname)||/\.(edu|gov|ac)\.cn$/i.test(url.hostname)))
   const text=body.normalize('NFKC').replace(/\s+/g,' ')
   const period=(evidence||page.selectedEvidence===true)?windowOf(text,Number(pub?.[1]||title.match(/20\d\d/)?.[0])):{}
   const y=Number((period.start||period.end||'').slice(0,4)||pub?.[1]||title.match(/20\d\d/)?.[0])
@@ -96,8 +108,7 @@ export function summarize(name,pages,year){
  row.end=chosen.period.end||''
  const same=docs.filter(d=>d.y===chosen.y)
  for(const d of same){
-  if(sources.size<6&&(d.evidence||d.wx||/\.(edu|gov|ac)\.cn$/.test(new URL(d.url).hostname)))sources.add(d.url)
-  if(!d.evidence)continue
+  if(sources.size<8&&(d.evidence||d.wx||/\.(edu|gov|ac)\.cn$/.test(new URL(d.url).hostname)))sources.add(d.url)
   for(const item of d.links){
    const url=safe(item?.url)
    if(url&&/通知|章程|报名|附件|\.pdf|\.docx?/i.test(item.title+' '+url.pathname)&&sources.size<8)sources.add(url.href)
@@ -107,19 +118,24 @@ export function summarize(name,pages,year){
   const alias=phrase(t,/简称[“"「: ]*([\u4e00-\u9fa5A-Za-z0-9+]{2,10})[”"」),，]/)
   if(alias&&!row.aliases.includes(alias))row.aliases.push(alias)
   if(!row.site){
-   const link=safe(phrase(t,/(?:赛事官网|大赛官网|竞赛官网|官方网站)[(:为 ]{0,6}(https?:\/\/[a-zA-Z0-9./_-]+)/))
+   let link=safe(phrase(t,/(?:赛事官网|大赛官网|竞赛官网|官方网站|报名网址|大赛网站|竞赛网站|官网)[(:为 ]{0,8}(https?:\/\/[a-zA-Z0-9./_-]+)/))
+   if(!link){
+    const m=t.match(/https?:\/\/[a-zA-Z0-9./_-]+/)
+    const cand=m?safe(m[0]):null
+    if(cand&&!/\.(edu|gov|ac)\.cn$/.test(new URL(cand).hostname))link=cand
+   }
    if(link)row.site=link.href
   }
-  row.host||=phrase(t,/主办(?:单位|方|机构) *: *([^。；;:\n]{3,70}?)(?=承办|协办|指导|。|；|;|$)/)||phrase(t,/由([^。；;:]{3,60}?)主办/)
-  row.eligibility||=phrase(t,/(?:报名条件|参赛对象|参赛资格|参赛要求) *: *([^。；;]{4,100})/)
-  row.intro||=phrase(t,/(?:竞赛简介|赛事简介|大赛简介) *: *([^。；;]{5,110})/)
+  row.host||=phrase(t,/主办(?:单位|方|机构) *[:：] *([^。；;:\n]{3,70}?)(?=承办|协办|指导|。|；|;|$)/)||phrase(t,/由([^。；;:]{3,60}?)主办/)
+  row.eligibility||=phrase(t,/(?:报名条件|参赛对象|参赛资格|参赛要求) *[:：] *([^。；;]{4,100})/)
+  row.intro||=phrase(t,/(?:竞赛简介|赛事简介|大赛简介) *[:：] *([^。；;]{5,110})/)
  }
  if(row.host)row.host=row.host.replace(/\s*[(（][一二三四五六七八九十\d]+[)）]\s*$/,'').trim()
- if(chosen.evidence){
-  row.edition=phrase(chosen.title,/((?:第)[一二三四五六七八九十百零〇\d]+届)/)
-  if(row.edition||row.start||row.end)row.year=String(chosen.y)
-  if(row.start&&row.end&&row.start.slice(0,4)!==row.end.slice(0,4))row.year+='–'+row.end.slice(0,4)
+ if(!row.edition){
+  for(const d of docs){const ed=phrase(d.title,/((?:第)[一二三四五六七八九十百零〇\d]+届)/);if(ed){row.edition=ed;break}}
  }
- row.sources=[...sources]
+ if(row.edition||row.start||row.end)row.year=String(chosen.y)
+ if(row.start&&row.end&&row.start.slice(0,4)!==row.end.slice(0,4))row.year+='–'+row.end.slice(0,4)
+ row.sources=[...sources].sort()
  return row
 }

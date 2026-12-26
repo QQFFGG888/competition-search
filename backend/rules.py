@@ -82,8 +82,13 @@ def stamp(y, m, d, h, mi):
 
 
 DATE_RE = re.compile(r"(?:(20\d\d)[年./-])?(\d{1,2})[月./-](\d{1,2})日?(?:[（(]周.[）)])?(?:(\d{1,2})[:时](\d{1,2})?分?)?")
+FUZZY_RE = re.compile(r"(?:(20\d\d)[年./-])?(\d{1,2})月(上旬|中旬|下旬|初|底|末)?")
 WINDOW_RE = re.compile(r"(?:参赛队伍?|参赛团队|选手|学生|团队|网上|线上|统一|开放|开始|正式|校内|学校|院校|高校)?报名(?:注册|时间|日期|阶段|通道|起止|截止|入口|方式|安排|延期|延长)?")
 SPLIT_RE = re.compile(r"[。；;]|作品提交|决赛时间|比赛时间|初赛时间|缴费时间|学校报名|校内报名|公示时间")
+
+
+def _month_day(m, part):
+    return {"上旬": 1, "初": 1, "中旬": 11, "下旬": 21, "底": 21, "末": 21}.get(part, 1)
 
 
 def window_of(content, year):
@@ -96,26 +101,37 @@ def window_of(content, year):
             continue
         piece = SPLIT_RE.split(s[hit.start():hit.start() + 85])[0]
         dates = list(DATE_RE.finditer(piece))
-        if not dates:
-            continue
-        a = dates[0]
-        b = dates[1] if len(dates) > 1 else None
-        ay = int(a.group(1) or year)
-        if not ay:
-            continue
-        first = stamp(ay, int(a.group(2)), int(a.group(3)), a.group(4), a.group(5))
-        if not first:
-            continue
         quality = 3 if re.search(r"参赛队|参赛团队|选手|学生", h) else 1
-        if b and re.search(r"至|到|[-—~]|截止|结束", piece[a.end():b.start()]):
-            by = int(b.group(1) or (ay + (1 if int(b.group(2)) < int(a.group(2)) else 0)))
-            end = stamp(by, int(b.group(2)), int(b.group(3)), b.group(4), b.group(5))
-            if end >= first and by <= ay + 1:
-                windows.append({"start": first, "end": end, "quality": quality + 4})
-        elif re.search(r"截止|截至|延长至|延期至|前完成", piece):
-            windows.append({"end": first, "quality": quality})
-        elif re.search(r"开启|开始|开通|启动|开放", piece):
-            windows.append({"start": first, "quality": quality})
+        if dates:
+            a = dates[0]
+            b = dates[1] if len(dates) > 1 else None
+            ay = int(a.group(1) or year)
+            if not ay:
+                continue
+            first = stamp(ay, int(a.group(2)), int(a.group(3)), a.group(4), a.group(5))
+            if not first:
+                continue
+            if b and re.search(r"至|到|[-—~]|截止|结束", piece[a.end():b.start()]):
+                by = int(b.group(1) or (ay + (1 if int(b.group(2)) < int(a.group(2)) else 0)))
+                end = stamp(by, int(b.group(2)), int(b.group(3)), b.group(4), b.group(5))
+                if end >= first and by <= ay + 1:
+                    windows.append({"start": first, "end": end, "quality": quality + 4})
+            elif re.search(r"截止|截至|延长至|延期至|前完成", piece):
+                windows.append({"end": first, "quality": quality})
+            elif re.search(r"开启|开始|开通|启动|开放", piece):
+                windows.append({"start": first, "quality": quality})
+            continue
+        # 模糊日期兜底：如「五月中旬」「4月初」，质量分低于精确日期
+        f = FUZZY_RE.search(piece)
+        if f and 1 <= int(f.group(2)) <= 12:
+            fy = int(f.group(1) or year)
+            day = _month_day(int(f.group(2)), f.group(3))
+            d = stamp(fy, int(f.group(2)), day, "", "")
+            if d:
+                if re.search(r"截止|截至|前完成|结束", piece):
+                    windows.append({"end": d, "quality": 1})
+                elif re.search(r"开启|开始|开通|启动|开放|报名", piece):
+                    windows.append({"start": d, "quality": 1})
     return sorted(windows, key=lambda w: -w["quality"])[0] if windows else {}
 
 
@@ -165,9 +181,10 @@ def summarize(name, pages, year):
         official = bool(home and host == home.split("/")[0])
         university = bool(re.search(r"\.(edu|gov|ac)\.cn$", host, re.I))
         wx = host == "mp.weixin.qq.com"
-        campus = bool(re.search(r"校内|校级|校赛|本校|我校|校选|选拔赛|院内|院级|本院|校区|预报名|各学院|各院系|报名群|学校实际", title + body))
-        national = bool(re.search(r"全国组委会|全国统一报名|参赛队报名注册|全国报名系统|全国竞赛组委会", body))
-        evidence = official or (not campus and ((university and national) or bool(re.search(r"\.org\.cn$", host))))
+        campus = bool(re.search(r"校内选拔|校级选拔|校赛|本校|我校|校选|选拔赛|院内|院级|本院|校区|预报名|各学院|各院系|报名群|学校实际", title))
+        national = bool(re.search(r"全国组委会|全国统一报名|参赛队报名注册|全国报名系统|全国竞赛组委会|报名通知|参赛通知|参赛邀请|启动报名", title + body))
+        # 放宽：高校/政府/学会域名 + 报名相关词即可作为可核验来源
+        evidence = official or (not campus and ((university and national) or bool(re.search(r"\.org\.cn$", host)) or bool(re.search(r"\.(edu|gov|ac)\.cn$", host, re.I))))
         text = re.sub(r"\s+", " ", unicodedata.normalize("NFKC", body))
         period = {}
         if evidence or page.get("selectedEvidence") is True:
@@ -210,10 +227,8 @@ def summarize(name, pages, year):
     row["end"] = chosen["period"].get("end", "")
     same = [d for d in docs if d["y"] == chosen["y"]]
     for d in same:
-        if len(sources) < 6 and (d["evidence"] or d["wx"] or re.search(r"\.(edu|gov|ac)\.cn$", urlsplit(d["url"]).hostname or "", re.I)):
+        if len(sources) < 8 and (d["evidence"] or d["wx"] or re.search(r"\.(edu|gov|ac)\.cn$", urlsplit(d["url"]).hostname or "", re.I)):
             sources.add(d["url"])
-        if not d["evidence"]:
-            continue
         for item in d["links"]:
             url = safe((item or {}).get("url", ""))
             if url and re.search(r"通知|章程|报名|附件|\.pdf|\.docx?", (item or {}).get("title", "") + urlsplit(url).path, re.I) and len(sources) < 8:
@@ -225,25 +240,34 @@ def summarize(name, pages, year):
         if alias and alias not in row["aliases"]:
             row["aliases"].append(alias)
         if not row.get("site"):
-            link = safe(phrase(t, r"(?:赛事官网|大赛官网|竞赛官网|官方网站)[(:为 ]{0,6}(https?://[a-zA-Z0-9./_-]+)"))
+            link = safe(phrase(t, r"(?:赛事官网|大赛官网|竞赛官网|官方网站|报名网址|大赛网站|竞赛网站|官网)[(:为 ]{0,8}(https?://[a-zA-Z0-9./_-]+)"))
+            if not link:
+                m = re.search(r"https?://[a-zA-Z0-9./_-]+", t)
+                cand = safe(m.group(0)) if m else None
+                if cand and not re.search(r"\.(edu|gov|ac)\.cn$", urlsplit(cand).hostname or "", re.I):
+                    link = cand
             if link:
                 row["site"] = link
         if not row.get("host"):
-            row["host"] = (phrase(t, r"主办(?:单位|方|机构) *: *([^。；;:\n]{3,70}?)(?=承办|协办|指导|。|；|;|$)")
+            row["host"] = (phrase(t, r"主办(?:单位|方|机构) *[:：] *([^。；;:\n]{3,70}?)(?=承办|协办|指导|。|；|;|$)")
                            or phrase(t, r"由([^。；;:]{3,60}?)主办"))
         if not row.get("eligibility"):
-            row["eligibility"] = phrase(t, r"(?:报名条件|参赛对象|参赛资格|参赛要求) *: *([^。；;]{4,100})")
+            row["eligibility"] = phrase(t, r"(?:报名条件|参赛对象|参赛资格|参赛要求) *[:：] *([^。；;]{4,100})")
         if not row.get("intro"):
-            row["intro"] = phrase(t, r"(?:竞赛简介|赛事简介|大赛简介) *: *([^。；;]{5,110})")
+            row["intro"] = phrase(t, r"(?:竞赛简介|赛事简介|大赛简介) *[:：] *([^。；;]{5,110})")
     if row.get("host"):
         row["host"] = re.sub(r"\s*[(（][一二三四五六七八九十\d]+[)）]\s*$", "", row["host"]).strip()
-    if chosen["evidence"]:
-        row["edition"] = phrase(chosen["title"], r"((?:第)[一二三四五六七八九十百零〇\d]+届)")
-        if row["edition"] or row.get("start") or row.get("end"):
-            row["year"] = str(chosen["y"])
-        if row.get("start") and row.get("end") and row["start"][:4] != row["end"][:4]:
-            row["year"] += "–" + row["end"][:4]
-    row["sources"] = sorted(sources) if False else list(sources)
+    if not row.get("edition"):
+        for d in docs:
+            ed = phrase(d["title"], r"((?:第)[一二三四五六七八九十百零〇\d]+届)")
+            if ed:
+                row["edition"] = ed
+                break
+    if row.get("edition") or row.get("start") or row.get("end"):
+        row["year"] = str(chosen["y"])
+    if row.get("start") and row.get("end") and row["start"][:4] != row["end"][:4]:
+        row["year"] += "–" + row["end"][:4]
+    row["sources"] = sorted(sources)
     return row
 
 
